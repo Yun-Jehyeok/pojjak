@@ -91,7 +91,7 @@ body {
     2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 2px 0 var(--ink), 0 -2px 0 var(--ink),
     2px 2px 0 var(--ink), -2px 2px 0 var(--ink), 2px -2px 0 var(--ink), -2px -2px 0 var(--ink); color: var(--sun); }
 
-.tray { display: flex; gap: 10px; align-items: center; margin-left: auto; }
+.tray { display: flex; gap: 10px; align-items: center; justify-content: flex-end; flex-wrap: wrap; flex-shrink: 0; max-width: 100%; margin-left: auto; }
 .pill {
   appearance: none;
   display: inline-flex;
@@ -128,6 +128,7 @@ button.pill:active, .round:active { transform: translateY(3px); box-shadow: 0 1p
   padding: 0;
 }
 .round svg { width: 24px; height: 24px; }
+.lang-btn { font-family: var(--font-display); font-size: 18px; line-height: 1; }
 
 .coin {
   width: 30px;
@@ -466,7 +467,7 @@ body.touch .keys.small { display: none; }
 .later { display: block; margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
 
 /* sign-in */
-body.logged-out .tray { visibility: hidden; }
+body.logged-out .tray > :not(.lang-btn) { visibility: hidden; }
 .screen.login { justify-content: flex-start; gap: 14px; overflow-y: auto; pointer-events: auto; padding-bottom: 8px; }
 .screen.login > :first-child { margin-top: auto; }
 .screen.login > :last-child { margin-bottom: auto; }
@@ -818,7 +819,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       <div class="chips"><span class="stage-chip" id="stageChip">1단계</span><span class="power-chip" id="powerChip">작은 몸</span></div>
     </div>
     <div class="tray">
-      <div class="pill coin-pill" id="coinPill" title="내 코인"><span class="coin" aria-hidden="true"></span><span id="coinCount">0</span><span class="sr">코인</span></div>
+      <div class="pill coin-pill" id="coinPill" title="내 코인" data-t-title="myCoins"><span class="coin" aria-hidden="true"></span><span id="coinCount">0</span><span class="sr" data-t="coinsSr">코인</span></div>
       <button class="pill gift" id="giftBtn" type="button">
         <svg class="gift-icon" viewBox="0 0 120 120" aria-hidden="true">
           <rect class="f-sun st" x="20" y="52" width="80" height="56" rx="6"/>
@@ -832,6 +833,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       <button class="round" id="muteBtn" type="button" aria-label="소리 끄기">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="f-ink" d="M3 9h4l5-4v14l-5-4H3z"/><path id="muteWaves" class="st-ink" style="stroke-width:2.4" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path id="muteCross" class="st-ink" style="stroke-width:2.4" d="M16 9l6 6M22 9l-6 6"/></svg>
       </button>
+      <button class="round lang-btn" id="langBtn" type="button" aria-label="Switch to English" title="Switch to English" data-t-label="langAria" data-t-title="langAria"><span data-t="langLabel">EN</span></button>
     </div>
   </div>
 
@@ -840,17 +842,17 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
 
   <section class="screen login" id="screenLogin" hidden>
     <div class="logo-wrap">
-      <div class="logo" role="heading" aria-level="1"><span class="l1 outline-lg">폴짝폴짝</span><span class="l2 outline-lg">길건너기</span></div>
+      <div class="logo" role="heading" aria-level="1"><span class="l1 outline-lg" data-t="logo1">폴짝폴짝</span><span class="l2 outline-lg" data-t="logo2">길건너기</span></div>
     </div>
     <form class="sheet login-card" id="loginForm" novalidate>
-      <div class="tabs" role="tablist" aria-label="들어가는 방법">
-        <button class="tab on" id="tabIn" type="button" role="tab" aria-selected="true">들어가기</button>
-        <button class="tab" id="tabNew" type="button" role="tab" aria-selected="false">처음이에요</button>
+      <div class="tabs" role="tablist" aria-label="들어가는 방법" data-t-label="loginWays">
+        <button class="tab on" id="tabIn" type="button" role="tab" aria-selected="true" data-t="tabIn">들어가기</button>
+        <button class="tab" id="tabNew" type="button" role="tab" aria-selected="false" data-t="tabNew">처음이에요</button>
       </div>
-      <p class="login-loading" id="loginLoading">기록을 불러오는 중…</p>
-      <label class="field" for="nickInput"><span>닉네임</span><input id="nickInput" name="nickname" type="text" maxlength="10" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: 폴짝왕"></label>
-      <label class="field" for="pinInput"><span>비밀번호 <small>숫자 4개</small></span><input id="pinInput" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="● ● ● ●"></label>
-      <label class="field" for="pin2Input" id="pin2Field" hidden><span>비밀번호 한 번 더</span><input id="pin2Input" name="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="● ● ● ●"></label>
+      <p class="login-loading" id="loginLoading" data-t="loginLoading">기록을 불러오는 중…</p>
+      <label class="field" for="nickInput"><span data-t="nickLabel">닉네임</span><input id="nickInput" name="nickname" type="text" maxlength="10" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: 폴짝왕" data-t-ph="nickPh"></label>
+      <label class="field" for="pinInput"><span data-t-html="pinLabel">비밀번호 <small>숫자 4개</small></span><input id="pinInput" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="● ● ● ●"></label>
+      <label class="field" for="pin2Input" id="pin2Field" hidden><span data-t="pin2Label">비밀번호 한 번 더</span><input id="pin2Input" name="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="● ● ● ●"></label>
       <p class="form-msg" id="loginMsg" role="alert"></p>
       <button class="btn big" id="loginBtn" type="submit">들어가기</button>
       <p class="tip" id="loginTip">비밀번호를 잊어버리면 선생님께 말해 주세요.</p>
@@ -859,29 +861,29 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
 
   <section class="screen home" id="screenHome">
     <div class="logo-wrap">
-      <h1 class="logo"><span class="l1 outline-lg">폴짝폴짝</span><span class="l2 outline-lg">길건너기</span></h1>
+      <h1 class="logo"><span class="l1 outline-lg" data-t="logo1">폴짝폴짝</span><span class="l2 outline-lg" data-t="logo2">길건너기</span></h1>
       <div class="crosswalk" aria-hidden="true"></div>
     </div>
     <div class="home-actions">
-      <p class="who" id="whoLine" hidden><span><b id="whoName">친구</b>님 <span class="sync" id="syncState"></span></span><button class="link-btn" id="logoutBtn" type="button">로그아웃</button></p>
+      <p class="who" id="whoLine" hidden><span><span data-t="whoPre"></span><b id="whoName">친구</b><span data-t="whoPost">님</span> <span class="sync" id="syncState"></span></span><button class="link-btn" id="logoutBtn" type="button" data-t="logout">로그아웃</button></p>
       <p class="tier-line" id="tierLine" hidden><span class="tier-badge" id="tierBadge">브론즈 5</span><span id="tierNext">다음 티어까지 100포인트</span></p>
-      <p class="who" id="localNote" hidden>Firebase 설정 전이라 기록이 이 기기에만 저장돼요</p>
-      <div class="friend-tag"><img id="friendTagImg" alt=""><span class="tag-text"><span>함께하는 친구 <b id="friendTagName">병아리</b></span><span class="tag-power" id="friendTagPower">작은 몸 · 몸이 작아서 차 사이를 쏙 지나가요</span></span></div>
+      <p class="who" id="localNote" hidden data-t="localNote">Firebase 설정 전이라 기록이 이 기기에만 저장돼요</p>
+      <div class="friend-tag"><img id="friendTagImg" alt=""><span class="tag-text"><span><span data-t="friendWith">함께하는 친구</span> <b id="friendTagName">병아리</b></span><span class="tag-power" id="friendTagPower">작은 몸 · 몸이 작아서 차 사이를 쏙 지나가요</span></span></div>
       <div class="row">
-        <button class="btn big" id="startBtn" type="button">시작하기</button>
-        <button class="btn big match-btn" id="matchBtn" type="button">랭킹전</button>
-        <button class="btn paper" id="friendsBtn" type="button">친구들 <span class="count" id="friendsCount">0/23</span></button>
-        <button class="btn paper" id="petsBtn" type="button">펫 <span class="count" id="petsCount">0/5</span></button>
-        <button class="btn paper" id="rankBtn" type="button">랭킹</button>
+        <button class="btn big" id="startBtn" type="button" data-t="start">시작하기</button>
+        <button class="btn big match-btn" id="matchBtn" type="button" data-t="ranked">랭킹전</button>
+        <button class="btn paper" id="friendsBtn" type="button"><span data-t="friends">친구들</span> <span class="count" id="friendsCount">0/23</span></button>
+        <button class="btn paper" id="petsBtn" type="button"><span data-t="pets">펫</span> <span class="count" id="petsCount">0/5</span></button>
+        <button class="btn paper" id="rankBtn" type="button" data-t="ranking">랭킹</button>
       </div>
-      <p class="keys"><kbd>스페이스바</kbd> 앞으로 <span aria-hidden="true">·</span> <kbd>←</kbd><kbd>→</kbd> 옆으로</p>
-      <p class="keys touch-only">아래 버튼으로 폴짝 뛰어요</p>
+      <p class="keys" data-t-html="keysHtml"><kbd>스페이스바</kbd> 앞으로 <span aria-hidden="true">·</span> <kbd>←</kbd><kbd>→</kbd> 옆으로</p>
+      <p class="keys touch-only" data-t="keysTouch">아래 버튼으로 폴짝 뛰어요</p>
       <p class="best-home outline" id="bestHome">최고 기록 0칸</p>
     </div>
   </section>
 
   <section class="screen play" id="screenPlay" hidden>
-    <p class="keys" id="playKeys"><kbd>스페이스바</kbd> 앞으로 <span aria-hidden="true">·</span> <kbd>←</kbd><kbd>→</kbd> 옆으로</p>
+    <p class="keys" id="playKeys" data-t-html="keysHtml"><kbd>스페이스바</kbd> 앞으로 <span aria-hidden="true">·</span> <kbd>←</kbd><kbd>→</kbd> 옆으로</p>
     <div class="pet-row" id="petRow" hidden>
       <button class="pet-btn" id="petBtn" type="button" aria-label="펫 능력 쓰기">
         <img id="petBtnImg" alt="">
@@ -890,9 +892,9 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       </button>
     </div>
     <div class="pad" id="pad">
-      <button type="button" data-move="left" aria-label="왼쪽으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.4" d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="fwd" data-move="fwd" aria-label="앞으로 폴짝">폴짝</button>
-      <button type="button" data-move="right" aria-label="오른쪽으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.4" d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" data-move="left" aria-label="왼쪽으로" data-t-label="moveLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.4" d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="fwd" data-move="fwd" aria-label="앞으로 폴짝" data-t-label="moveFwd" data-t="hop">폴짝</button>
+      <button type="button" data-move="right" aria-label="오른쪽으로" data-t-label="moveRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.4" d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </section>
 
@@ -912,18 +914,18 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     <div class="sheet">
       <h2 class="cause" id="causeText">앗! 자동차에 부딪혔어요</h2>
       <div class="stats">
-        <div class="stat"><span class="label">이번에 건넌 칸</span><span class="value" id="overScore">0</span></div>
-        <div class="stat"><span class="label">최고 기록</span><span class="value" id="overBest">0</span><span class="newbest" id="newBest" hidden>새 기록!</span></div>
+        <div class="stat"><span class="label" data-t="overCrossed">이번에 건넌 칸</span><span class="value" id="overScore">0</span></div>
+        <div class="stat"><span class="label" data-t="bestLabel">최고 기록</span><span class="value" id="overBest">0</span><span class="newbest" id="newBest" hidden data-t="newBest">새 기록!</span></div>
       </div>
       <p class="earned" id="earnedLine"></p>
       <p class="tip" id="tipText"></p>
       <div class="row">
-        <button class="btn big" id="againBtn" type="button">다시 하기</button>
-        <button class="btn paper" id="overFriendsBtn" type="button">친구들</button>
-        <button class="btn paper" id="overPetsBtn" type="button">펫</button>
-        <button class="btn paper" id="overRankBtn" type="button">랭킹</button>
+        <button class="btn big" id="againBtn" type="button" data-t="again">다시 하기</button>
+        <button class="btn paper" id="overFriendsBtn" type="button" data-t="friends">친구들</button>
+        <button class="btn paper" id="overPetsBtn" type="button" data-t="pets">펫</button>
+        <button class="btn paper" id="overRankBtn" type="button" data-t="ranking">랭킹</button>
       </div>
-      <p class="keys small">스페이스바를 눌러도 다시 시작해요</p>
+      <p class="keys small" data-t="spaceRestart">스페이스바를 눌러도 다시 시작해요</p>
     </div>
   </section>
 </div>
@@ -931,39 +933,39 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
 <div class="backdrop" id="friendsModal" hidden>
   <div class="modal friends-modal" role="dialog" aria-modal="true" aria-labelledby="friendsTitle">
     <div class="modal-head">
-      <h2 id="friendsTitle">동물 친구들</h2>
-      <button class="round close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.2" d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2 id="friendsTitle" data-t="friendsTitle">동물 친구들</h2>
+      <button class="round close" type="button" data-close aria-label="닫기" data-t-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.2" d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <p class="sub">모은 친구 <b id="ownedCount">0</b> / 23 · 친구마다 특기가 달라요. 누르면 그 친구로 놀아요</p>
+    <p class="sub" id="friendsSub">모은 친구 <b>0</b> / 23 · 친구마다 특기가 달라요. 누르면 그 친구로 놀아요</p>
     <div id="starterSlot"></div>
     <div class="friend-grid" id="friendGrid"></div>
     <div class="gacha">
       <div class="gacha-text">
-        <b>새 친구 뽑기</b>
+        <b data-t="gachaTitle">새 친구 뽑기</b>
         <span id="gachaNote">코인 100개로 아직 못 만난 친구 한 명을 만나요.</span>
       </div>
       <button class="btn" id="gachaBtn" type="button"><span class="coin sm" aria-hidden="true"></span>100 뽑기</button>
     </div>
     <div class="section-head">
-      <h3>전설 친구</h3>
-      <p>다른 친구보다 훨씬 힘이 세요. 선물 상자에서는 나오지 않고, 코인 500개로만 뽑을 수 있어요.</p>
+      <h3 data-t="legendTitle">전설 친구</h3>
+      <p data-t="legendHelp">다른 친구보다 훨씬 힘이 세요. 선물 상자에서는 나오지 않고, 코인 500개로만 뽑을 수 있어요.</p>
     </div>
     <div class="friend-grid legends" id="legendGrid"></div>
     <div class="gacha legend-gacha">
       <div class="gacha-text">
-        <b>전설 친구 뽑기</b>
+        <b data-t="legendGacha">전설 친구 뽑기</b>
         <span id="legendNote">코인 500개로 아직 못 만난 전설 친구 한 명을 만나요.</span>
       </div>
       <button class="btn legend-btn" id="legendBtn" type="button"><span class="coin sm" aria-hidden="true"></span>500 뽑기</button>
     </div>
     <div class="section-head myth">
-      <h3>신화 친구</h3>
-      <p>전설보다 더 센 옛이야기 속 친구들이에요. 선물 상자에서는 나오지 않고, 코인 1000개로만 뽑을 수 있어요.</p>
+      <h3 data-t="mythTitle">신화 친구</h3>
+      <p data-t="mythHelp">전설보다 더 센 옛이야기 속 친구들이에요. 선물 상자에서는 나오지 않고, 코인 1000개로만 뽑을 수 있어요.</p>
     </div>
     <div class="friend-grid fives" id="mythGrid"></div>
     <div class="gacha legend-gacha">
       <div class="gacha-text">
-        <b>신화 친구 뽑기</b>
+        <b data-t="mythGacha">신화 친구 뽑기</b>
         <span id="mythNote">코인 1000개로 아직 못 만난 신화 친구 한 명을 만나요.</span>
       </div>
       <button class="btn myth-btn" id="mythBtn" type="button"><span class="coin sm" aria-hidden="true"></span>1000 뽑기</button>
@@ -974,24 +976,24 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
 <div class="backdrop" id="petsModal" hidden>
   <div class="modal friends-modal" role="dialog" aria-modal="true" aria-labelledby="petsTitle">
     <div class="modal-head">
-      <h2 id="petsTitle">유니크 펫</h2>
-      <button class="round close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.2" d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2 id="petsTitle" data-t="petsTitle">유니크 펫</h2>
+      <button class="round close" type="button" data-close aria-label="닫기" data-t-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.2" d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <p class="sub">모은 펫 <b id="petOwned">0</b> / 5 · 길에서 5% 확률로 나오는 보라색 랜덤 박스를 먹으면 펫이 생겨요. 한 번 얻은 펫은 영원히 내 거예요.</p>
+    <p class="sub" id="petsSub">모은 펫 <b>0</b> / 5 · 길에서 5% 확률로 나오는 보라색 랜덤 박스를 먹으면 펫이 생겨요. 한 번 얻은 펫은 영원히 내 거예요.</p>
     <div class="friend-grid fives" id="petGrid"></div>
-    <p class="pet-help">게임 중에 <kbd>Shift</kbd> 키나 화면의 펫 버튼을 누르면 펫 능력을 써요. 한 번 쓰면 30초 뒤에 다시 쓸 수 있어요.</p>
+    <p class="pet-help" data-t-html="petHelp">게임 중에 <kbd>Shift</kbd> 키나 화면의 펫 버튼을 누르면 펫 능력을 써요. 한 번 쓰면 30초 뒤에 다시 쓸 수 있어요.</p>
   </div>
 </div>
 
 <div class="backdrop" id="rankModal" hidden>
   <div class="modal rank-modal" role="dialog" aria-modal="true" aria-labelledby="rankTitle">
     <div class="modal-head">
-      <h2 id="rankTitle">랭킹</h2>
-      <button class="round close" type="button" data-close aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.2" d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2 id="rankTitle" data-t="ranking">랭킹</h2>
+      <button class="round close" type="button" data-close aria-label="닫기" data-t-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st-ink" style="stroke-width:3.2" d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="tabs rank-tabs" role="tablist" aria-label="랭킹 종류">
-      <button class="tab on" id="rankTabBest" type="button" role="tab" aria-selected="true">최고 기록</button>
-      <button class="tab" id="rankTabTier" type="button" role="tab" aria-selected="false">티어</button>
+    <div class="tabs rank-tabs" role="tablist" aria-label="랭킹 종류" data-t-label="rankKinds">
+      <button class="tab on" id="rankTabBest" type="button" role="tab" aria-selected="true" data-t="rankTabBest">최고 기록</button>
+      <button class="tab" id="rankTabTier" type="button" role="tab" aria-selected="false" data-t="rankTabTier">티어</button>
     </div>
     <p class="sub" id="rankSub">가장 멀리 건넌 친구들이에요. 위에서부터 <b>50</b>등까지 보여요.</p>
     <p class="rank-msg" id="rankMsg" role="status"></p>
@@ -1009,14 +1011,337 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
   </div>
 </div>
 
-<div class="fatal" id="fatal" hidden>게임을 불러오지 못했어요. 페이지를 새로고침해 주세요.</div>
+<div class="fatal" id="fatal" hidden data-t="fatal">게임을 불러오지 못했어요. 페이지를 새로고침해 주세요.</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  if (!window.THREE) { $('fatal').hidden = false; $('hud').hidden = true; return; }
+
+  /* ================= language: 한국어 / English ================= */
+  // Every word a player reads comes from STR, or from the `en` field of FRIENDS, PETS, CAUSES, THEMES and TIERS.
+  // The choice lives on this device (not in the save), so it works on the sign-in screen and needs no rules change.
+  const LANG_KEY = 'pokjjak-lang';
+  let lang = 'ko';
+  try { if (localStorage.getItem(LANG_KEY) === 'en') lang = 'en'; } catch (e) { /* storage unavailable: Korean */ }
+  const isEn = () => lang === 'en';
+  // Korean particles that change with the last syllable: 을/를, 과/와.
+  const josa = (word, withFinal, without) => {
+    const c = word.charCodeAt(word.length - 1) - 0xac00;
+    return c >= 0 && c <= 11171 && c % 28 ? withFinal : without;
+  };
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+  const ordinal = (n) => { const a = n % 10, b = n % 100; return n + (a === 1 && b !== 11 ? 'st' : a === 2 && b !== 12 ? 'nd' : a === 3 && b !== 13 ? 'rd' : 'th'); };
+  const STR = {
+    ko: {
+      title: '폴짝폴짝 길건너기', logo1: '폴짝폴짝', logo2: '길건너기',
+      langLabel: 'EN', langAria: 'Switch to English',
+      fatal: '게임을 불러오지 못했어요. 페이지를 새로고침해 주세요.',
+      myCoins: '내 코인', coinsSr: '코인', soundOn: '소리 켜기', soundOff: '소리 끄기',
+      giftOpen: '열기!', giftAriaOpen: '선물 상자 열기',
+      giftAriaWait: (v) => `선물 상자까지 ${v.time} 남았어요`,
+      giftWait: (v) => `선물 상자는 ${v.time} 뒤에 열 수 있어요`,
+      timeLong: (v) => (v.m ? v.m + '분 ' : '') + v.s + '초',
+      // sign-in
+      loginWays: '들어가는 방법', tabIn: '들어가기', tabNew: '처음이에요', loginLoading: '기록을 불러오는 중…',
+      nickLabel: '닉네임', nickPh: '예: 폴짝왕', pinLabel: '비밀번호 <small>숫자 4개</small>', pin2Label: '비밀번호 한 번 더',
+      signIn: '들어가기', signUp: '새로 만들기', checking: '확인하는 중…',
+      tipIn: '비밀번호를 잊어버리면 선생님께 말해 주세요.',
+      tipNew: '진짜 이름 말고 게임에서 쓸 별명을 지어 주세요. 비밀번호는 부모님이나 선생님께 알려 두세요.',
+      nickRule: '닉네임은 한글, 영어, 숫자로 2~10글자예요.',
+      pinRule: '비밀번호는 숫자 4개예요.',
+      pinMismatch: '두 비밀번호가 달라요. 다시 적어 주세요.',
+      loadFail: '기록을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 들어와 주세요.',
+      authTaken: '이미 있는 닉네임이에요. 다른 닉네임을 골라 주세요.',
+      authWrong: '닉네임이나 비밀번호가 달라요.',
+      authTooMany: '너무 여러 번 틀렸어요. 잠시 뒤에 다시 해 주세요.',
+      authNetwork: '인터넷 연결을 확인해 주세요.',
+      authFail: '들어가지 못했어요. 다시 해 주세요.',
+      // home
+      whoPre: '', whoPost: '님', friend: '친구', logout: '로그아웃',
+      synced: '기록 저장됨', syncing: '저장하는 중…', syncError: '저장 못 함, 다시 시도 중',
+      localNote: 'Firebase 설정 전이라 기록이 이 기기에만 저장돼요',
+      friendWith: '함께하는 친구',
+      start: '시작하기', ranked: '랭킹전', friends: '친구들', pets: '펫', ranking: '랭킹',
+      keysHtml: '<kbd>스페이스바</kbd> 앞으로 <span aria-hidden="true">·</span> <kbd>←</kbd><kbd>→</kbd> 옆으로',
+      keysTouch: '아래 버튼으로 폴짝 뛰어요',
+      bestHome: (v) => `최고 기록 ${v.n}칸`,
+      tierNext: (v) => `포인트 ${v.rp}점 · 다음 티어까지 ${v.next}점`,
+      tierTop: (v) => `포인트 ${v.rp}점 · 가장 높은 티어예요!`,
+      // playing
+      bestShort: (v) => `최고 ${v.n}`,
+      stage: (v) => `${v.n}단계`, stageBang: (v) => `${v.n}단계!`,
+      stageNews1: '오토바이와 더 빠른 차가 나와요!', stageNews2: '빙판이 많아지고 차가 더 빨라요!', stageNewsN: '차가 더 빨라졌어요',
+      chipLeft: (v) => `${v.power} · ${v.n}번 남았어요`, chipUsed: (v) => `${v.power} · 다 썼어요`,
+      petAria: (v) => `${v.name} 능력 ${v.power}, ` + (v.cd ? `${v.cd}초 뒤에 쓸 수 있어요` : '지금 쓸 수 있어요'),
+      moveLeft: '왼쪽으로', moveFwd: '앞으로 폴짝', moveRight: '오른쪽으로', hop: '폴짝',
+      bestBonus: (v) => `최고 기록 경신! 보너스 코인 ${v.n}개를 받았어요`,
+      scam: (v) => (v.what === 'train' ? '기차' : v.what === 'bike' ? '오토바이' : '자동차') + `에서 보험금으로 코인 ${v.n}개를 받아냈어요!`,
+      snailSafe: '달팽이가 집에 쏙 숨었어요! 한 판에 한 번만 돼요',
+      unicornLeft: (v) => `무지개 방패가 막아줬어요! ${v.n}번 남았어요`,
+      unicornDone: '무지개 방패를 다 썼어요. 이제 조심해요!',
+      gumihoLeft: (v) => `꼬리 하나로 막았어요! 꼬리가 ${v.n}개 남았어요`,
+      gumihoDone: '아홉 꼬리를 다 썼어요. 이제 조심해요!',
+      roar: '어흥! 차와 기차가 3초 동안 멈춰요',
+      owl: '시간이 멈췄어요! 4초 동안 모두 그대로예요',
+      jelly: '방울 보호막! 5초 동안 무엇에도 다치지 않아요',
+      whale: '흰수염고래를 타고 하늘을 날아요!',
+      goose: (v) => `황금 거위가 코인 ${v.n}개를 뿌렸어요!`,
+      phoenix: '봉황이 불꽃 속에서 다시 살아났어요!',
+      // game over
+      overCrossed: '이번에 건넌 칸', bestLabel: '최고 기록', newBest: '새 기록!', again: '다시 하기',
+      spaceRestart: '스페이스바를 눌러도 다시 시작해요',
+      rowUnit: '칸',
+      fineText: (v) => `${v.text} 벌금으로 코인 ${v.n}개를 냈어요`,
+      earned: (v) => `이번 판에서 코인 ${v.n}개를 받았어요` + (v.bonus ? ` (최고 기록 보너스 ${v.bonus}개 포함)` : ''),
+      earnHint: (v) => `길에 떨어진 코인을 줍거나 ${v.every}칸을 건너면 코인이 생겨요`,
+      // friends and pets
+      close: '닫기', friendsTitle: '동물 친구들',
+      friendsSub: (v) => `모은 친구 <b>${v.n}</b> / ${v.total} · 친구마다 특기가 달라요. 누르면 그 친구로 놀아요`,
+      gachaTitle: '새 친구 뽑기', legendGacha: '전설 친구 뽑기', mythGacha: '신화 친구 뽑기',
+      drawBtn: (v) => `<span class="coin sm" aria-hidden="true"></span>${v.cost} 뽑기`,
+      gachaAll: (v) => `친구 ${v.n}명을 모두 모았어요! 정말 멋져요.`,
+      gachaNeed: (v) => `코인이 ${v.n}개 더 있으면 뽑을 수 있어요. 길에 떨어진 코인을 줍거나 ${v.every}칸을 건너면 코인이 생겨요.`,
+      gachaReady: (v) => `코인 ${v.cost}개로 아직 못 만난 친구 한 명을 만나요.`,
+      legendTitle: '전설 친구',
+      legendHelp: '다른 친구보다 훨씬 힘이 세요. 선물 상자에서는 나오지 않고, 코인 500개로만 뽑을 수 있어요.',
+      legendAll: (v) => `전설 친구 ${v.n}명을 모두 모았어요! 최고예요.`,
+      legendNeed: (v) => `코인이 ${v.n}개 더 있으면 뽑을 수 있어요. 길에 떨어진 코인을 주우면 금방 모여요.`,
+      legendReady: (v) => `코인 ${v.cost}개로 아직 못 만난 전설 친구 한 명을 만나요.`,
+      mythTitle: '신화 친구',
+      mythHelp: '전설보다 더 센 옛이야기 속 친구들이에요. 선물 상자에서는 나오지 않고, 코인 1000개로만 뽑을 수 있어요.',
+      mythAll: (v) => `신화 친구 ${v.n}명을 모두 모았어요! 전설이 되었어요.`,
+      mythNeed: (v) => `코인이 ${v.n}개 더 있으면 뽑을 수 있어요.`,
+      mythReady: (v) => `코인 ${v.cost}개로 아직 못 만난 신화 친구 한 명을 만나요.`,
+      cardWith: '함께하는 중', cardStarter: '처음 친구 · 고르기', cardPick: '누르면 골라요', cardLocked: '아직 못 만났어요',
+      friendAria: (v) => `${v.name}, 특기 ${v.power}: ${v.desc}, ${v.state}`,
+      lockedNormal: '선물 상자나 친구 뽑기로 만날 수 있어요',
+      lockedLegend: '전설 친구는 코인 500개로 뽑을 수 있어요',
+      lockedMyth: '신화 친구는 코인 1000개로 뽑을 수 있어요',
+      petsTitle: '유니크 펫',
+      petsSub: (v) => `모은 펫 <b>${v.n}</b> / ${v.total} · 길에서 ${v.pct}% 확률로 나오는 보라색 랜덤 박스를 먹으면 펫이 생겨요. 한 번 얻은 펫은 영원히 내 거예요.`,
+      petHelp: '게임 중에 <kbd>Shift</kbd> 키나 화면의 펫 버튼을 누르면 펫 능력을 써요. 한 번 쓰면 30초 뒤에 다시 쓸 수 있어요.',
+      petCardWith: '함께하는 중 · 누르면 내려놓기', petCardPick: '누르면 데려가요',
+      petAriaCard: (v) => `${v.name}, 능력 ${v.power}: ${v.desc}, ${v.state}`,
+      petBoxHint: '길에서 가끔 나오는 랜덤 박스를 먹으면 만날 수 있어요',
+      // gift box, draws and mystery boxes
+      giftTitle: '선물 상자 도착!',
+      giftIntro: '5분마다 오는 선물이에요. 무엇이 들어 있을까요?',
+      openBox: '상자 열기', suspense: '두근두근…', ok: '좋아요',
+      matchNoGift: '랭킹전이 끝나면 선물 상자를 열 수 있어요',
+      gotCoins: (v) => `코인 <b>${v.n}개</b>를 받았어요! 지금 코인은 모두 ${v.total}개예요.`,
+      goDraw: '친구 뽑으러 가기',
+      metFriend: (v) => (v.kind === 'myth' ? '신화 친구 ' : v.kind === 'legend' ? '전설 친구 ' : '새 친구 ') + `<b>${v.name}</b>${josa(v.name, '을', '를')} 만났어요!`,
+      pickAfterRun: '이번 판이 끝나면 친구들에서 골라 보세요.',
+      playWith: (v) => `${v.name}${josa(v.name, '과', '와')} 같이 놀기`,
+      mysteryBox: '랜덤 박스!',
+      boxCoins: (v) => `펫을 모두 모아서 코인 <b>${v.n}개</b>가 들어 있었어요!`,
+      gotPet: (v) => `유니크 펫 <b>${v.name}</b>${josa(v.name, '을', '를')} 얻었어요!`,
+      petWithYou: '지금부터 같이 다녀요. Shift 키나 펫 버튼으로 능력을 써요.',
+      petChangeLater: '펫 메뉴에서 데려갈 펫을 바꿀 수 있어요.',
+      takePet: (v) => `${v.name}${josa(v.name, '과', '와')} 같이 다니기`,
+      // ranking board
+      rankKinds: '랭킹 종류', rankTabBest: '최고 기록', rankTabTier: '티어',
+      rankSubBest: (v) => `가장 멀리 건넌 친구들이에요. 위에서부터 <b>${v.n}</b>등까지 보여요.`,
+      rankSubTier: (v) => `랭킹전 포인트가 많은 친구들이에요. 위에서부터 <b>${v.n}</b>등까지 보여요.`,
+      rankLogin: '로그인해야 랭킹을 볼 수 있어요.',
+      rankLoading: '랭킹을 불러오는 중…',
+      rankFail: '랭킹을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',
+      rankEmptyBest: '아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!',
+      rankEmptyTier: '아직 랭킹전 기록이 없어요. 랭킹전에서 첫 포인트를 얻어 보세요!',
+      me: '(나)', ptUnit: '점',
+      rankMeBestNone: '한 칸이라도 건너면 랭킹에 이름이 올라가요.',
+      rankMeBestPlace: (v) => `나는 ${v.place}등이에요! 최고 기록 ${v.best}칸`,
+      rankMeBestOut: (v) => `내 최고 기록은 ${v.best}칸이에요. ${v.size}등 안에 들면 이름이 나와요.`,
+      rankMeTierNone: '랭킹전에서 포인트를 얻으면 이름이 올라가요.',
+      rankMeTier: (v) => (v.place ? `나는 ${v.place}등이에요! ` : '') + `내 티어는 ${v.tier}, 포인트 ${v.rp}점`,
+      // ranked match
+      matchNeedLogin: '로그인해야 랭킹전을 할 수 있어요',
+      matchFinding: '같이 달릴 친구를 찾고 있어요…', leave: '나가기',
+      matchJoinFail: '랭킹전에 들어가지 못했어요. 인터넷 연결을 확인해 주세요.',
+      matchLate: '출발에 늦었어요. 랭킹전을 다시 눌러 주세요.',
+      matchLost: '랭킹전 연결이 끊겼어요',
+      matchCount: (v) => `${v.n}/${v.max}명`,
+      matchStartsIn: (v) => `${v.s}초 뒤에 출발해요 · ${v.count}`,
+      matchSoon: (v) => `곧 출발해요! · ${v.count}`,
+      matchWaiting: (v) => `다른 친구를 기다리고 있어요 · ${v.count}`,
+      rows: (v) => `${v.n}칸`,
+      stDone: '끝', stRunning: '달리는 중', stGone: '나감',
+      go: '출발!', timeUp: '시간이 다 됐어요!',
+      matchCrossed: (v) => `${v.n}칸을 건넜어요. 다른 친구들이 끝날 때까지 기다려 주세요.`,
+      matchGain: (v) => `${v.place}등! 포인트 +${v.pts} `,
+      tierUp: (v) => `티어가 올라갔어요! 지금 티어는 ${v.tier}`,
+      matchResult: '랭킹전 결과',
+      matchToNext: (v) => `다음 티어까지 ${v.n}점 남았어요.`,
+      matchTopTier: '가장 높은 티어예요!',
+      oneMore: '한 번 더', toHome: '홈으로',
+    },
+    en: {
+      title: 'Hop Hop Crossing', logo1: 'Hop Hop', logo2: 'Crossing',
+      langLabel: '한', langAria: '한국어로 바꾸기',
+      fatal: "We couldn't load the game. Please refresh the page.",
+      myCoins: 'My coins', coinsSr: 'coins', soundOn: 'Turn sound on', soundOff: 'Turn sound off',
+      giftOpen: 'Open!', giftAriaOpen: 'Open the gift box',
+      giftAriaWait: (v) => `${v.time} until the gift box`,
+      giftWait: (v) => `You can open the gift box in ${v.time}`,
+      timeLong: (v) => (v.m ? v.m + ' min ' : '') + v.s + ' sec',
+      // sign-in
+      loginWays: 'How to come in', tabIn: 'Sign in', tabNew: "I'm new", loginLoading: 'Loading your progress…',
+      nickLabel: 'Nickname', nickPh: 'e.g. HopKing', pinLabel: 'Password <small>4 numbers</small>', pin2Label: 'Password again',
+      signIn: 'Sign in', signUp: 'Create', checking: 'Checking…',
+      tipIn: 'If you forget your password, tell your teacher.',
+      tipNew: 'Make up a nickname for the game, not your real name. Tell your password to a parent or teacher.',
+      nickRule: 'A nickname has 2 to 10 Korean letters, English letters or numbers.',
+      pinRule: 'The password is 4 numbers.',
+      pinMismatch: "The two passwords don't match. Please type them again.",
+      loadFail: "We couldn't load your progress. Check your internet connection and sign in again.",
+      authTaken: 'That nickname is already taken. Please choose another one.',
+      authWrong: 'The nickname or password is not right.',
+      authTooMany: 'Too many wrong tries. Please wait a moment and try again.',
+      authNetwork: 'Please check your internet connection.',
+      authFail: "We couldn't sign you in. Please try again.",
+      // home
+      whoPre: 'Hi, ', whoPost: '', friend: 'Friend', logout: 'Log out',
+      synced: 'Saved', syncing: 'Saving…', syncError: "Couldn't save, trying again",
+      localNote: 'Firebase is not set up yet, so your progress is saved only on this device',
+      friendWith: 'Playing with',
+      start: 'Start', ranked: 'Ranked Race', friends: 'Friends', pets: 'Pets', ranking: 'Ranking',
+      keysHtml: '<kbd>Space</kbd> forward <span aria-hidden="true">·</span> <kbd>←</kbd><kbd>→</kbd> sideways',
+      keysTouch: 'Tap the buttons below to hop',
+      bestHome: (v) => `Best: ${plural(v.n, 'row', 'rows')}`,
+      tierNext: (v) => `${v.rp} pts · ${v.next} pts to the next tier`,
+      tierTop: (v) => `${v.rp} pts · You're at the top tier!`,
+      // playing
+      bestShort: (v) => `Best ${v.n}`,
+      stage: (v) => `Stage ${v.n}`, stageBang: (v) => `Stage ${v.n}!`,
+      stageNews1: 'Motorbikes and faster cars are coming!', stageNews2: 'More ice, and the cars are even faster!', stageNewsN: 'The cars got faster',
+      chipLeft: (v) => `${v.power} · ${v.n} left`, chipUsed: (v) => `${v.power} · all used`,
+      petAria: (v) => `${v.name}'s power, ${v.power}: ` + (v.cd ? `ready in ${v.cd} seconds` : 'ready now'),
+      moveLeft: 'Left', moveFwd: 'Hop forward', moveRight: 'Right', hop: 'Hop!',
+      bestBonus: (v) => `New best! You got ${v.n} bonus coins`,
+      scam: (v) => `The ${v.what === 'train' ? 'train' : v.what === 'bike' ? 'motorbike' : 'car'} paid you ${v.n} coins in insurance!`,
+      snailSafe: 'Snail hid in its shell! This works once per run',
+      unicornLeft: (v) => `The rainbow shield saved you! ${v.n} left`,
+      unicornDone: 'The rainbow shield is all used up. Be careful now!',
+      gumihoLeft: (v) => `One tail saved you! ${plural(v.n, 'tail', 'tails')} left`,
+      gumihoDone: 'All nine tails are used up. Be careful now!',
+      roar: 'Roar! Cars and trains stop for 3 seconds',
+      owl: 'Time stopped! Everything freezes for 4 seconds',
+      jelly: 'Bubble shield! Nothing can hurt you for 5 seconds',
+      whale: 'Flying through the sky on the blue whale!',
+      goose: (v) => `The golden goose scattered ${plural(v.n, 'coin', 'coins')}!`,
+      phoenix: 'Phoenix came back to life from the flames!',
+      // game over
+      overCrossed: 'Rows this run', bestLabel: 'Best', newBest: 'New best!', again: 'Play again',
+      spaceRestart: 'You can also press Space to play again',
+      rowUnit: (v) => (v.n === 1 ? ' row' : ' rows'),   // leading space: it follows the number directly
+      fineText: (v) => `${v.text} You paid a fine of ${plural(v.n, 'coin', 'coins')}.`,
+      earned: (v) => `You got ${plural(v.n, 'coin', 'coins')} this run` + (v.bonus ? ` (with a ${v.bonus}-coin best bonus)` : ''),
+      earnHint: (v) => `Pick up coins on the road or cross ${v.every} rows to get coins`,
+      // friends and pets
+      close: 'Close', friendsTitle: 'Animal Friends',
+      friendsSub: (v) => `Friends collected <b>${v.n}</b> / ${v.total} · Every friend has a special power. Tap one to play as that friend`,
+      gachaTitle: 'Meet a New Friend', legendGacha: 'Draw a Legendary Friend', mythGacha: 'Draw a Mythic Friend',
+      drawBtn: (v) => `Draw <span class="coin sm" aria-hidden="true"></span>${v.cost}`,
+      gachaAll: (v) => `You collected all ${v.n} friends! Amazing.`,
+      gachaNeed: (v) => `You need ${plural(v.n, 'more coin', 'more coins')} to draw. Pick up coins on the road or cross ${v.every} rows to get coins.`,
+      gachaReady: (v) => `Spend ${v.cost} coins to meet a friend you haven't met yet.`,
+      legendTitle: 'Legendary Friends',
+      legendHelp: 'Much stronger than the other friends. They never come from gift boxes; you can only draw them for 500 coins.',
+      legendAll: (v) => `You collected all ${v.n} legendary friends! You're the best.`,
+      legendNeed: (v) => `You need ${plural(v.n, 'more coin', 'more coins')} to draw. Picking up coins on the road adds up fast.`,
+      legendReady: (v) => `Spend ${v.cost} coins to meet a legendary friend you haven't met yet.`,
+      mythTitle: 'Mythic Friends',
+      mythHelp: 'Friends from old Korean tales, even stronger than legends. They never come from gift boxes; you can only draw them for 1000 coins.',
+      mythAll: (v) => `You collected all ${v.n} mythic friends! You're a legend now.`,
+      mythNeed: (v) => `You need ${plural(v.n, 'more coin', 'more coins')} to draw.`,
+      mythReady: (v) => `Spend ${v.cost} coins to meet a mythic friend you haven't met yet.`,
+      cardWith: 'Playing now', cardStarter: 'First friend · Pick', cardPick: 'Tap to pick', cardLocked: 'Not met yet',
+      friendAria: (v) => `${v.name}, power ${v.power}: ${v.desc}, ${v.state}`,
+      lockedNormal: 'You can meet this friend from a gift box or a friend draw',
+      lockedLegend: 'Legendary friends can be drawn for 500 coins',
+      lockedMyth: 'Mythic friends can be drawn for 1000 coins',
+      petsTitle: 'Unique Pets',
+      petsSub: (v) => `Pets collected <b>${v.n}</b> / ${v.total} · Grab a purple mystery box on the road (${v.pct}% chance) to get a pet. A pet you get is yours forever.`,
+      petHelp: "During a run, press <kbd>Shift</kbd> or the pet button on the screen to use your pet's power. After that, wait 30 seconds to use it again.",
+      petCardWith: 'With you · Tap to leave behind', petCardPick: 'Tap to take along',
+      petAriaCard: (v) => `${v.name}, power ${v.power}: ${v.desc}, ${v.state}`,
+      petBoxHint: 'Grab a mystery box on the road to meet this pet',
+      // gift box, draws and mystery boxes
+      giftTitle: 'A gift box is here!',
+      giftIntro: 'A gift comes every 5 minutes. What could be inside?',
+      openBox: 'Open the box', suspense: 'Here it comes…', ok: 'OK!',
+      matchNoGift: 'You can open gift boxes after the ranked race',
+      gotCoins: (v) => `You got <b>${plural(v.n, 'coin', 'coins')}</b>! You now have ${v.total} coins in all.`,
+      goDraw: 'Go draw a friend',
+      metFriend: (v) => `You met ${v.kind === 'myth' ? 'the mythic friend' : v.kind === 'legend' ? 'the legendary friend' : 'a new friend,'} <b>${v.name}</b>!`,
+      pickAfterRun: 'After this run, pick this friend in Friends.',
+      playWith: (v) => `Play as ${v.name}`,
+      mysteryBox: 'Mystery box!',
+      boxCoins: (v) => `You have every pet, so it had <b>${v.n} coins</b> inside!`,
+      gotPet: (v) => `You got the unique pet <b>${v.name}</b>!`,
+      petWithYou: "It's with you from now on. Use its power with Shift or the pet button.",
+      petChangeLater: 'You can choose which pet comes along in the Pets menu.',
+      takePet: (v) => `Take ${v.name} along`,
+      // ranking board
+      rankKinds: 'Ranking type', rankTabBest: 'Best Score', rankTabTier: 'Tier',
+      rankSubBest: (v) => `Players who crossed the farthest. Showing the top <b>${v.n}</b>.`,
+      rankSubTier: (v) => `Players with the most ranked race points. Showing the top <b>${v.n}</b>.`,
+      rankLogin: 'Sign in to see the ranking.',
+      rankLoading: 'Loading the ranking…',
+      rankFail: "We couldn't load the ranking. Please check your internet connection.",
+      rankEmptyBest: 'No scores yet. Be the first one!',
+      rankEmptyTier: 'No ranked race results yet. Get the first points in a ranked race!',
+      me: '(me)', ptUnit: ' pts',
+      rankMeBestNone: 'Cross just one row to get your name on the ranking.',
+      rankMeBestPlace: (v) => `You're #${v.place}! Best: ${plural(v.best, 'row', 'rows')}`,
+      rankMeBestOut: (v) => `Your best is ${plural(v.best, 'row', 'rows')}. Reach the top ${v.size} to see your name here.`,
+      rankMeTierNone: 'Get points in a ranked race to put your name here.',
+      rankMeTier: (v) => (v.place ? `You're #${v.place}! ` : '') + `Your tier is ${v.tier}, with ${plural(v.rp, 'point', 'points')}`,
+      // ranked match
+      matchNeedLogin: 'Sign in to play a ranked race',
+      matchFinding: 'Looking for friends to race with…', leave: 'Leave',
+      matchJoinFail: "We couldn't join a ranked race. Please check your internet connection.",
+      matchLate: 'You missed the start. Press Ranked Race again.',
+      matchLost: 'Lost the connection to the ranked race',
+      matchCount: (v) => `${v.n}/${v.max} players`,
+      matchStartsIn: (v) => `Starting in ${v.s} seconds · ${v.count}`,
+      matchSoon: (v) => `Starting soon! · ${v.count}`,
+      matchWaiting: (v) => `Waiting for other friends · ${v.count}`,
+      rows: (v) => plural(v.n, 'row', 'rows'),
+      stDone: 'Done', stRunning: 'Running', stGone: 'Left',
+      go: 'Go!', timeUp: "Time's up!",
+      matchCrossed: (v) => `You crossed ${plural(v.n, 'row', 'rows')}. Please wait until the others finish.`,
+      matchGain: (v) => `${ordinal(v.place)} place! +${v.pts} points `,
+      tierUp: (v) => `Your tier went up! You are now ${v.tier}`,
+      matchResult: 'Ranked Race Results',
+      matchToNext: (v) => `${plural(v.n, 'more point', 'more points')} to the next tier.`,
+      matchTopTier: "You're at the top tier!",
+      oneMore: 'Again', toHome: 'Home',
+    },
+  };
+  // say('key') or say('key', { n: 3 }): the text in the current language (Korean when English is missing).
+  function say(key, v) {
+    const s = STR[lang][key] !== undefined ? STR[lang][key] : STR.ko[key];
+    if (typeof s === 'function') return s(v || {});
+    return s === undefined ? key : s;
+  }
+  // Friends, pets, causes, themes and tiers carry their English words in an `en` field.
+  const loc = (o) => (isEn() && o.en ? o.en : o);
+  // Fixed words in the page: data-t (text), data-t-html, data-t-label (aria-label), data-t-title, data-t-ph (placeholder).
+  function applyStaticText() {
+    document.documentElement.lang = lang;
+    document.title = say('title');
+    for (const el of document.querySelectorAll('[data-t]')) el.textContent = say(el.dataset.t);
+    for (const el of document.querySelectorAll('[data-t-html]')) el.innerHTML = say(el.dataset.tHtml);
+    for (const el of document.querySelectorAll('[data-t-label]')) el.setAttribute('aria-label', say(el.dataset.tLabel));
+    for (const el of document.querySelectorAll('[data-t-title]')) el.title = say(el.dataset.tTitle);
+    for (const el of document.querySelectorAll('[data-t-ph]')) el.placeholder = say(el.dataset.tPh);
+    $('langBtn').lang = isEn() ? 'ko' : 'en';   // the button names the other language
+  }
+
+  if (!window.THREE) { $('fatal').textContent = say('fatal'); $('fatal').hidden = false; $('hud').hidden = true; return; }
 
   /* ================= settings ================= */
   const PLAY = 6;            // playable columns: -6 .. 6
@@ -1052,17 +1377,13 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
   const PAD_Y = -0.11;       // where you stand on a pad
   const POLICE_LEN = 1.5;
   const THEMES = [
-    { name: '봄 들판', grass: [['#9ad65f', '#72aa43'], ['#8fcd54', '#69a13c']], leaf: '#4f9e3a', leafTop: '#6dbf4b', trunk: '#8a5a35' },
-    { name: '가을 숲', grass: [['#e2c766', '#b89c42'], ['#d8bb57', '#ad9139']], leaf: '#e8742c', leafTop: '#f7a440', trunk: '#7a4a2a' },
-    { name: '겨울 마을', grass: [['#f1f6f9', '#c9d8e2'], ['#e7eff4', '#bfcfda']], leaf: '#3d7a55', leafTop: '#ffffff', trunk: '#6b4a32' },
+    { name: '봄 들판', en: { name: 'Spring Meadow' }, grass: [['#9ad65f', '#72aa43'], ['#8fcd54', '#69a13c']], leaf: '#4f9e3a', leafTop: '#6dbf4b', trunk: '#8a5a35' },
+    { name: '가을 숲', en: { name: 'Autumn Forest' }, grass: [['#e2c766', '#b89c42'], ['#d8bb57', '#ad9139']], leaf: '#e8742c', leafTop: '#f7a440', trunk: '#7a4a2a' },
+    { name: '겨울 마을', en: { name: 'Winter Village' }, grass: [['#f1f6f9', '#c9d8e2'], ['#e7eff4', '#bfcfda']], leaf: '#3d7a55', leafTop: '#ffffff', trunk: '#6b4a32' },
   ];
 
   /* ---- who is playing, and what that friend can do ---- */
   const is = (id) => !!save && save.selected === id;
-  const josa = (word, withFinal, without) => {
-    const c = word.charCodeAt(word.length - 1) - 0xac00;
-    return c >= 0 && c <= 11171 && c % 28 ? withFinal : without;
-  };
   function hopDur(dr, mode) {
     if (mode === 'ice') return 0.1;
     if (is('cheetah')) return dr > 1 ? 0.16 : 0.09;
@@ -1084,30 +1405,54 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
   const shieldUser = () => is('snail') || is('unicorn') || is('gumiho');
 
   const FRIENDS = [
-    { id: 'chick', name: '병아리', starter: true, burst: ['#ffd93b', '#ff8a1f'], power: '작은 몸', desc: '몸이 작아서 차 사이를 쏙 지나가요' },
-    { id: 'snail', name: '달팽이', burst: ['#e97f4f', '#e8d4a8'], power: '단단한 집', desc: '한 판에 한 번, 부딪혀도 집에 숨어서 괜찮아요' },
-    { id: 'rabbit', name: '토끼', burst: ['#ffffff', '#ffb3c1'], power: '빠른 발', desc: '누구보다 빠르게 폴짝 뛰어요' },
-    { id: 'turtle', name: '거북이', burst: ['#3f9b4b', '#a9d86e'], power: '헤엄치기', desc: '강물에 빠지지 않고 헤엄쳐요' },
-    { id: 'bird', name: '새', burst: ['#4aa8ff', '#ffd23f'], power: '훨훨 날기', desc: '기차가 오면 훌쩍 날아올라 피해요' },
-    { id: 'eagle', name: '독수리', burst: ['#7a4a2a', '#ffffff'], power: '매의 눈', desc: '멀리까지 보이고 기차 신호가 일찍 켜져요' },
-    { id: 'fox', name: '여우', burst: ['#f07a24', '#ffffff'], power: '꾀돌이', desc: '10칸마다 받는 코인이 2배예요' },
-    { id: 'cat', name: '고양이', burst: ['#a7aec0', '#f4f1ea'], power: '나무 타기', desc: '나무 위로 올라갈 수 있어요' },
-    { id: 'duck', name: '오리', burst: ['#f7f6f2', '#ff9a2e'], power: '꽥꽥 경보', desc: '차나 기차가 오면 머리 위에 ! 표시가 떠요' },
-    { id: 'panda', name: '판다', burst: ['#f7f7f4', '#262a33'], power: '느긋느긋', desc: '판다와 함께면 차와 기차가 느릿느릿 가요' },
-    { id: 'dog', name: '강아지', burst: ['#c98a4b', '#f3dcb8'], power: '킁킁 코', desc: '떨어진 코인을 주우면 5개씩 받아요' },
-    { id: 'penguin', name: '펭귄', burst: ['#2a3242', '#f7f7f4'], power: '배 미끄럼', desc: '한 번에 2칸 미끄러지고, 빙판에서도 끄떡없어요' },
-    { id: 'elephant', name: '코끼리', burst: ['#9aa8bf', '#ffb3c1'], power: '큰 몸집', desc: '코끼리가 찻길에 서면 자동차가 멈춰요' },
-    { id: 'dragon', name: '용', legend: true, burst: ['#7b5cff', '#ffd24a'], power: '용의 날개', desc: '강과 기찻길 위를 훨훨 날아서 지나가요' },
-    { id: 'unicorn', name: '유니콘', legend: true, burst: ['#ff8fc8', '#a78bfa', '#5ec8f2', '#ffd24a'], power: '무지개 방패', desc: '한 판에 3번까지 부딪혀도 괜찮아요' },
-    { id: 'dino', name: '공룡', legend: true, burst: ['#5cc04a', '#ff9a3c'], power: '쿵쾅 발걸음', desc: '공룡이 선 길에서는 자동차도 기차도 멈춰요' },
-    { id: 'tiger', name: '호랑이', legend: true, burst: ['#ff9a2e', '#262a33'], power: '어흥!', desc: '10칸마다 크게 울어서 차와 기차를 3초 동안 멈춰요' },
-    { id: 'cheetah', name: '치타', legend: true, burst: ['#f7c94b', '#262a33'], power: '번개 달리기', desc: '앞으로 한 번에 3칸씩 번개처럼 달려요' },
-    { id: 'squirrel', name: '다람쥐', legend: true, burst: ['#c8733a', '#f6dcb4'], power: '도토리 자석', desc: '가까운 코인이 날아오고, 모든 코인을 3배로 받아요' },
-    { id: 'gorani', name: '고라니', myth: true, burst: ['#c99a62', '#f3e2c4', '#ffd24a'], power: '보험사기단', desc: '차에 치이면 코인 100개, 기차에 치이면 500개를 받아내요. 경찰차에 걸리면 1000개를 내고 잡혀가요' },
-    { id: 'gumiho', name: '구미호', myth: true, burst: ['#ffffff', '#ff4d6d', '#ffcf3a'], power: '아홉 꼬리', desc: '한 판에 9번까지 부딪혀도 괜찮아요' },
-    { id: 'phoenix', name: '봉황', myth: true, burst: ['#ff4d3a', '#ffd24a', '#ff9a2e'], power: '불꽃 부활', desc: '한 판에 한 번, 쓰러져도 불꽃 속에서 다시 살아나요' },
-    { id: 'cheongryong', name: '청룡', myth: true, burst: ['#2f8fe8', '#c9f0ff', '#ffd24a'], power: '구름 타기', desc: '강과 기찻길 위를 날고, 차와 기차가 절반 속도로 느려져요' },
-    { id: 'haetae', name: '해태', myth: true, burst: ['#4fc3a1', '#ffcf3a'], power: '수호신', desc: '해태가 선 줄과 바로 앞 줄의 차와 기차가 모두 멈춰요' },
+    { id: 'chick', name: '병아리', starter: true, burst: ['#ffd93b', '#ff8a1f'], power: '작은 몸', desc: '몸이 작아서 차 사이를 쏙 지나가요',
+      en: { name: 'Chick', power: 'Tiny Body', desc: 'So small it slips right between cars' } },
+    { id: 'snail', name: '달팽이', burst: ['#e97f4f', '#e8d4a8'], power: '단단한 집', desc: '한 판에 한 번, 부딪혀도 집에 숨어서 괜찮아요',
+      en: { name: 'Snail', power: 'Hard Shell', desc: 'Once per run, it hides in its shell when hit and stays safe' } },
+    { id: 'rabbit', name: '토끼', burst: ['#ffffff', '#ffb3c1'], power: '빠른 발', desc: '누구보다 빠르게 폴짝 뛰어요',
+      en: { name: 'Rabbit', power: 'Quick Feet', desc: 'Hops faster than anyone' } },
+    { id: 'turtle', name: '거북이', burst: ['#3f9b4b', '#a9d86e'], power: '헤엄치기', desc: '강물에 빠지지 않고 헤엄쳐요',
+      en: { name: 'Turtle', power: 'Swimmer', desc: 'Swims in the river instead of sinking' } },
+    { id: 'bird', name: '새', burst: ['#4aa8ff', '#ffd23f'], power: '훨훨 날기', desc: '기차가 오면 훌쩍 날아올라 피해요',
+      en: { name: 'Bird', power: 'Flap Flap', desc: 'Flies up out of the way when a train comes' } },
+    { id: 'eagle', name: '독수리', burst: ['#7a4a2a', '#ffffff'], power: '매의 눈', desc: '멀리까지 보이고 기차 신호가 일찍 켜져요',
+      en: { name: 'Eagle', power: 'Eagle Eye', desc: 'Sees farther, and train signals light up early' } },
+    { id: 'fox', name: '여우', burst: ['#f07a24', '#ffffff'], power: '꾀돌이', desc: '10칸마다 받는 코인이 2배예요',
+      en: { name: 'Fox', power: 'Clever Fox', desc: 'Gets double coins every 10 rows' } },
+    { id: 'cat', name: '고양이', burst: ['#a7aec0', '#f4f1ea'], power: '나무 타기', desc: '나무 위로 올라갈 수 있어요',
+      en: { name: 'Cat', power: 'Tree Climber', desc: 'Can climb up onto trees' } },
+    { id: 'duck', name: '오리', burst: ['#f7f6f2', '#ff9a2e'], power: '꽥꽥 경보', desc: '차나 기차가 오면 머리 위에 ! 표시가 떠요',
+      en: { name: 'Duck', power: 'Quack Alarm', desc: 'A ! pops up over its head when a car or train is coming' } },
+    { id: 'panda', name: '판다', burst: ['#f7f7f4', '#262a33'], power: '느긋느긋', desc: '판다와 함께면 차와 기차가 느릿느릿 가요',
+      en: { name: 'Panda', power: 'Easy Does It', desc: 'With Panda, cars and trains go nice and slow' } },
+    { id: 'dog', name: '강아지', burst: ['#c98a4b', '#f3dcb8'], power: '킁킁 코', desc: '떨어진 코인을 주우면 5개씩 받아요',
+      en: { name: 'Puppy', power: 'Sniffy Nose', desc: 'Gets 5 coins for every coin it picks up' } },
+    { id: 'penguin', name: '펭귄', burst: ['#2a3242', '#f7f7f4'], power: '배 미끄럼', desc: '한 번에 2칸 미끄러지고, 빙판에서도 끄떡없어요',
+      en: { name: 'Penguin', power: 'Belly Slide', desc: 'Slides 2 rows at a time and never slips on ice' } },
+    { id: 'elephant', name: '코끼리', burst: ['#9aa8bf', '#ffb3c1'], power: '큰 몸집', desc: '코끼리가 찻길에 서면 자동차가 멈춰요',
+      en: { name: 'Elephant', power: 'Big Body', desc: 'Cars stop when Elephant stands on the road' } },
+    { id: 'dragon', name: '용', legend: true, burst: ['#7b5cff', '#ffd24a'], power: '용의 날개', desc: '강과 기찻길 위를 훨훨 날아서 지나가요',
+      en: { name: 'Dragon', power: 'Dragon Wings', desc: 'Flies right over rivers and train tracks' } },
+    { id: 'unicorn', name: '유니콘', legend: true, burst: ['#ff8fc8', '#a78bfa', '#5ec8f2', '#ffd24a'], power: '무지개 방패', desc: '한 판에 3번까지 부딪혀도 괜찮아요',
+      en: { name: 'Unicorn', power: 'Rainbow Shield', desc: 'Can get hit up to 3 times per run and stay safe' } },
+    { id: 'dino', name: '공룡', legend: true, burst: ['#5cc04a', '#ff9a3c'], power: '쿵쾅 발걸음', desc: '공룡이 선 길에서는 자동차도 기차도 멈춰요',
+      en: { name: 'Dinosaur', power: 'Stomp Stomp', desc: 'Cars and trains stop on the road where Dinosaur stands' } },
+    { id: 'tiger', name: '호랑이', legend: true, burst: ['#ff9a2e', '#262a33'], power: '어흥!', desc: '10칸마다 크게 울어서 차와 기차를 3초 동안 멈춰요',
+      en: { name: 'Tiger', power: 'Roar!', desc: 'Roars every 10 rows to stop cars and trains for 3 seconds' } },
+    { id: 'cheetah', name: '치타', legend: true, burst: ['#f7c94b', '#262a33'], power: '번개 달리기', desc: '앞으로 한 번에 3칸씩 번개처럼 달려요',
+      en: { name: 'Cheetah', power: 'Lightning Dash', desc: 'Dashes 3 rows forward at a time, fast as lightning' } },
+    { id: 'squirrel', name: '다람쥐', legend: true, burst: ['#c8733a', '#f6dcb4'], power: '도토리 자석', desc: '가까운 코인이 날아오고, 모든 코인을 3배로 받아요',
+      en: { name: 'Squirrel', power: 'Acorn Magnet', desc: 'Nearby coins fly over, and every coin counts 3 times' } },
+    { id: 'gorani', name: '고라니', myth: true, burst: ['#c99a62', '#f3e2c4', '#ffd24a'], power: '보험사기단', desc: '차에 치이면 코인 100개, 기차에 치이면 500개를 받아내요. 경찰차에 걸리면 1000개를 내고 잡혀가요',
+      en: { name: 'Water Deer', power: 'Insurance Trick', desc: 'Gets 100 coins when hit by a car and 500 when hit by a train. If a police car catches it, it pays 1000 coins and gets taken away' } },
+    { id: 'gumiho', name: '구미호', myth: true, burst: ['#ffffff', '#ff4d6d', '#ffcf3a'], power: '아홉 꼬리', desc: '한 판에 9번까지 부딪혀도 괜찮아요',
+      en: { name: 'Gumiho', power: 'Nine Tails', desc: 'The nine-tailed fox can get hit up to 9 times per run and stay safe' } },
+    { id: 'phoenix', name: '봉황', myth: true, burst: ['#ff4d3a', '#ffd24a', '#ff9a2e'], power: '불꽃 부활', desc: '한 판에 한 번, 쓰러져도 불꽃 속에서 다시 살아나요',
+      en: { name: 'Phoenix', power: 'Fire Rebirth', desc: 'Once per run, it comes back to life from the flames after a fall' } },
+    { id: 'cheongryong', name: '청룡', myth: true, burst: ['#2f8fe8', '#c9f0ff', '#ffd24a'], power: '구름 타기', desc: '강과 기찻길 위를 날고, 차와 기차가 절반 속도로 느려져요',
+      en: { name: 'Blue Dragon', power: 'Cloud Ride', desc: 'Flies over rivers and train tracks, and cars and trains go half speed' } },
+    { id: 'haetae', name: '해태', myth: true, burst: ['#4fc3a1', '#ffcf3a'], power: '수호신', desc: '해태가 선 줄과 바로 앞 줄의 차와 기차가 모두 멈춰요',
+      en: { name: 'Haetae', power: 'Guardian', desc: 'The guardian lion stops all cars and trains in its row and the row just ahead' } },
   ];
   const FRIEND = Object.fromEntries(FRIENDS.map((f) => [f.id, f]));
   const COLLECTIBLE = FRIENDS.filter((f) => !f.starter && !f.legend && !f.myth).map((f) => f.id);
@@ -1117,23 +1462,36 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
 
   // Unique pets come only from mystery boxes on the map and are kept forever.
   const PETS = [
-    { id: 'whale', name: '흰수염고래', power: '하늘 여행', desc: '3초 동안 고래를 타고 하늘을 날아 앞으로 슝 가요' },
-    { id: 'owl', name: '시계 부엉이', power: '시간 멈춤', desc: '4초 동안 차, 기차, 뗏목, 연잎이 모두 멈춰요' },
-    { id: 'jelly', name: '방울 해파리', power: '방울 보호막', desc: '5초 동안 부딪혀도, 물에 빠져도 괜찮아요' },
-    { id: 'goose', name: '황금 거위', power: '황금알', desc: '앞길 곳곳에 코인을 12개 뿌려요' },
-    { id: 'ghost', name: '꼬마 유령', power: '순간이동', desc: '다음 풀밭까지 휙 순간이동해요' },
+    { id: 'whale', name: '흰수염고래', power: '하늘 여행', desc: '3초 동안 고래를 타고 하늘을 날아 앞으로 슝 가요',
+      en: { name: 'Blue Whale', power: 'Sky Trip', desc: 'Ride the whale through the sky for 3 seconds and zoom forward' } },
+    { id: 'owl', name: '시계 부엉이', power: '시간 멈춤', desc: '4초 동안 차, 기차, 뗏목, 연잎이 모두 멈춰요',
+      en: { name: 'Clock Owl', power: 'Time Stop', desc: 'Cars, trains, rafts and lily pads all stop for 4 seconds' } },
+    { id: 'jelly', name: '방울 해파리', power: '방울 보호막', desc: '5초 동안 부딪혀도, 물에 빠져도 괜찮아요',
+      en: { name: 'Bubble Jellyfish', power: 'Bubble Shield', desc: 'For 5 seconds, crashes and water cannot hurt you' } },
+    { id: 'goose', name: '황금 거위', power: '황금알', desc: '앞길 곳곳에 코인을 12개 뿌려요',
+      en: { name: 'Golden Goose', power: 'Golden Eggs', desc: 'Scatters 12 coins along the road ahead' } },
+    { id: 'ghost', name: '꼬마 유령', power: '순간이동', desc: '다음 풀밭까지 휙 순간이동해요',
+      en: { name: 'Little Ghost', power: 'Teleport', desc: 'Zips you to the next patch of grass in a flash' } },
   ];
   const PET = Object.fromEntries(PETS.map((p) => [p.id, p]));
 
   const CAUSES = {
-    car: { text: '앗! 자동차에 부딪혔어요', tip: '자동차가 지나간 다음에 폴짝 뛰어요. 코끼리 친구가 찻길에 서면 자동차가 멈춰요.' },
-    train: { text: '앗! 기차에 부딪혔어요', tip: '기찻길 신호등이 빨갛게 깜빡이면 기차가 와요. 새 친구는 기차를 날아서 피해요.' },
-    water: { text: '풍덩! 물에 빠졌어요', tip: '강은 뗏목이 내 앞에 왔을 때 올라타요. 거북이 친구는 헤엄칠 수 있어요.' },
-    drift: { text: '뗏목이 너무 멀리 갔어요', tip: '뗏목 위에서도 ← → 키로 옆으로 걸을 수 있어요.' },
-    lily: { text: '풍덩! 연잎이 가라앉았어요', tip: '연잎이 흔들리면 곧 가라앉아요. 흔들리지 않는 연잎으로 뛰어요.' },
-    police: { text: '앗! 경찰차에 부딪혔어요', tip: '빨강 파랑 불빛이 깜빡이면 경찰차가 와요. 불빛이 꺼질 때까지 기다려요.' },
-    bike: { text: '앗! 오토바이에 부딪혔어요', tip: '오토바이는 아주 빨라요. 멀리 있을 때 얼른 건너요.' },
-    caught: { text: '경찰에 딱 걸렸어요!', tip: '고라니는 경찰차를 조심해야 해요. 빨강 파랑 불빛이 보이면 멀리 피해요.' },
+    car: { text: '앗! 자동차에 부딪혔어요', tip: '자동차가 지나간 다음에 폴짝 뛰어요. 코끼리 친구가 찻길에 서면 자동차가 멈춰요.',
+      en: { text: 'Oops! You got hit by a car', tip: 'Hop after the car goes by. When Elephant stands on the road, cars stop.' } },
+    train: { text: '앗! 기차에 부딪혔어요', tip: '기찻길 신호등이 빨갛게 깜빡이면 기차가 와요. 새 친구는 기차를 날아서 피해요.',
+      en: { text: 'Oops! You got hit by a train', tip: 'When the railroad lights blink red, a train is coming. Bird flies up over trains.' } },
+    water: { text: '풍덩! 물에 빠졌어요', tip: '강은 뗏목이 내 앞에 왔을 때 올라타요. 거북이 친구는 헤엄칠 수 있어요.',
+      en: { text: 'Splash! You fell in the water', tip: 'Jump onto a raft when it comes right in front of you. Turtle can swim.' } },
+    drift: { text: '뗏목이 너무 멀리 갔어요', tip: '뗏목 위에서도 ← → 키로 옆으로 걸을 수 있어요.',
+      en: { text: 'The raft drifted too far', tip: 'You can walk sideways on a raft with the ← → keys.' } },
+    lily: { text: '풍덩! 연잎이 가라앉았어요', tip: '연잎이 흔들리면 곧 가라앉아요. 흔들리지 않는 연잎으로 뛰어요.',
+      en: { text: 'Splash! The lily pad sank', tip: 'A shaking lily pad will sink soon. Jump onto one that is not shaking.' } },
+    police: { text: '앗! 경찰차에 부딪혔어요', tip: '빨강 파랑 불빛이 깜빡이면 경찰차가 와요. 불빛이 꺼질 때까지 기다려요.',
+      en: { text: 'Oops! You got hit by a police car', tip: 'Blinking red and blue lights mean a police car is coming. Wait until the lights go off.' } },
+    bike: { text: '앗! 오토바이에 부딪혔어요', tip: '오토바이는 아주 빨라요. 멀리 있을 때 얼른 건너요.',
+      en: { text: 'Oops! You got hit by a motorbike', tip: 'Motorbikes are very fast. Cross quickly while they are far away.' } },
+    caught: { text: '경찰에 딱 걸렸어요!', tip: '고라니는 경찰차를 조심해야 해요. 빨강 파랑 불빛이 보이면 멀리 피해요.',
+      en: { text: 'Caught by the police!', tip: 'Water Deer has to watch out for police cars. Stay far away when you see red and blue lights.' } },
   };
 
   /* ================= helpers ================= */
@@ -1310,11 +1668,11 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     api.stamp = stamp;
     api.message = (err) => {
       const c = (err && err.code) || '';
-      if (c === 'auth/email-already-in-use') return '이미 있는 닉네임이에요. 다른 닉네임을 골라 주세요.';
-      if (/auth\/(invalid-credential|wrong-password|user-not-found|invalid-login-credentials)/.test(c)) return '닉네임이나 비밀번호가 달라요.';
-      if (c === 'auth/too-many-requests') return '너무 여러 번 틀렸어요. 잠시 뒤에 다시 해 주세요.';
-      if (c === 'auth/network-request-failed') return '인터넷 연결을 확인해 주세요.';
-      return '들어가지 못했어요. 다시 해 주세요.';
+      if (c === 'auth/email-already-in-use') return say('authTaken');
+      if (/auth\/(invalid-credential|wrong-password|user-not-found|invalid-login-credentials)/.test(c)) return say('authWrong');
+      if (c === 'auth/too-many-requests') return say('authTooMany');
+      if (c === 'auth/network-request-failed') return say('authNetwork');
+      return say('authFail');
     };
     return api;
   })();
@@ -2792,7 +3150,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       bestBonusGiven = true;
       earnCoins(BEST_BONUS);
       sfx.fanfare();
-      toast('최고 기록 경신! 보너스 코인 ' + BEST_BONUS + '개를 받았어요');
+      toast(say('bestBonus', { n: BEST_BONUS }));
     }
     let roared = false;
     while (score >= nextCoinRow) {
@@ -2994,8 +3352,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       sfx.cash();
       burst(p.x, 0.6, p.z, ['#ffc93c', '#fff2a8', '#7be07b'], 14);
       earnCoins(amount);
-      const what = cause === 'train' ? '기차' : cause === 'bike' ? '오토바이' : '자동차';
-      toast(what + '에서 보험금으로 코인 ' + amount + '개를 받아냈어요!');
+      toast(say('scam', { what: cause, n: amount }));
       return;
     }
     if (shieldUser() && p.shield > 0) {
@@ -3004,15 +3361,15 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       if (is('snail')) {
         sfx.shell();
         burst(p.x, 0.5, p.z, ['#e97f4f', '#f6b36b'], 8);
-        toast('달팽이가 집에 쏙 숨었어요! 한 판에 한 번만 돼요');
+        toast(say('snailSafe'));
       } else if (is('unicorn')) {
         sfx.sparkle();
         burst(p.x, 0.6, p.z, ['#ff8fc8', '#a78bfa', '#5ec8f2', '#ffd24a', '#7be07b'], 16);
-        toast(p.shield > 0 ? '무지개 방패가 막아줬어요! ' + p.shield + '번 남았어요' : '무지개 방패를 다 썼어요. 이제 조심해요!');
+        toast(p.shield > 0 ? say('unicornLeft', { n: p.shield }) : say('unicornDone'));
       } else {
         sfx.sparkle();
         burst(p.x, 0.6, p.z, ['#ffffff', '#ff4d6d', '#ffcf3a'], 16);
-        toast(p.shield > 0 ? '꼬리 하나로 막았어요! 꼬리가 ' + p.shield + '개 남았어요' : '아홉 꼬리를 다 썼어요. 이제 조심해요!');
+        toast(p.shield > 0 ? say('gumihoLeft', { n: p.shield }) : say('gumihoDone'));
       }
       updatePowerChip();
       return;
@@ -3036,7 +3393,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     roarT = 3;
     sfx.roar();
     shockwave(player.x, player.z);
-    if (!roaredOnce) { roaredOnce = true; toast('어흥! 차와 기차가 3초 동안 멈춰요'); }
+    if (!roaredOnce) { roaredOnce = true; toast(say('roar')); }
   }
 
   // Coins and mystery boxes: walk over them to take them. The squirrel pulls nearby coins in.
@@ -3094,8 +3451,8 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     const id = save.pet;
     let ok = true;
     if (id === 'whale') startRide();
-    else if (id === 'owl') { stopT = 4; sfx.tick(); toast('시간이 멈췄어요! 4초 동안 모두 그대로예요'); }
-    else if (id === 'jelly') { bubbleT = 5; sfx.bubble(); toast('방울 보호막! 5초 동안 무엇에도 다치지 않아요'); }
+    else if (id === 'owl') { stopT = 4; sfx.tick(); toast(say('owl')); }
+    else if (id === 'jelly') { bubbleT = 5; sfx.bubble(); toast(say('jelly')); }
     else if (id === 'goose') ok = layEggs();
     else if (id === 'ghost') ok = teleport();
     if (!ok) return;
@@ -3111,7 +3468,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     p.targetRotY = 0;
     p.ride = { t: 0, phase: 'up', step: 0.3, landX: 0 };
     sfx.whoosh();
-    toast('흰수염고래를 타고 하늘을 날아요!');
+    toast(say('whale'));
   }
   function updateRide(dt) {
     const p = player, r = p.ride;
@@ -3154,7 +3511,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     }
     if (!n) return false;
     sfx.sparkle();
-    toast('황금 거위가 코인 ' + n + '개를 뿌렸어요!');
+    toast(say('goose', { n }));
     return true;
   }
   // Little ghost: hop past the next stretch of danger to the grass after it.
@@ -3251,7 +3608,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     ringAt(x, 0.08, -row, 0xff7a3a, 0.9, 0.8, 10, 0);
     burst(x, 0.5, -row, ['#ff4d3a', '#ffd24a', '#ff9a2e'], 18);
     sfx.revive();
-    toast('봉황이 불꽃 속에서 다시 살아났어요!');
+    toast(say('phoenix'));
     updatePowerChip();
   }
 
@@ -3410,27 +3767,33 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     updateStageChip();
     updatePetBtn();
     $('score').textContent = '0';
-    $('bestLine').textContent = '최고 ' + save.best;
+    $('bestLine').textContent = say('bestShort', { n: save.best });
     $('playKeys').hidden = false;
     setScreen('play');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
+  let lastOver = null;   // what the game-over sheet shows, kept so it can be redrawn in another language
   function showGameOver(cause, newBest) {
     if (state !== 'dying') return;
-    if (match && match.phase === 'play') { state = 'result'; matchRunOver(CAUSES[cause] || CAUSES.car); return; }
+    if (match && match.phase === 'play') { state = 'result'; matchRunOver(cause); return; }
     state = 'over';
     overAt = performance.now();
-    const c = CAUSES[cause] || CAUSES.car;
-    $('causeText').textContent = cause === 'caught' && lastFine > 0 ? c.text + ' 벌금으로 코인 ' + lastFine + '개를 냈어요' : c.text;
-    $('overScore').innerHTML = score + '<small>칸</small>';
-    $('overBest').innerHTML = save.best + '<small>칸</small>';
-    $('newBest').hidden = !newBest || score === 0;
-    $('earnedLine').innerHTML = '<span class="coin sm" aria-hidden="true"></span>' + (runCoins > 0
-      ? '이번 판에서 코인 ' + runCoins + '개를 받았어요' + (bestBonusGiven ? ' (최고 기록 보너스 ' + BEST_BONUS + '개 포함)' : '')
-      : '길에 떨어진 코인을 줍거나 ' + COIN_EVERY + '칸을 건너면 코인이 생겨요');
-    $('tipText').textContent = c.tip;
-    $('bestHome').textContent = '최고 기록 ' + save.best + '칸';
+    lastOver = { cause, newBest, score, runCoins, bonus: bestBonusGiven ? BEST_BONUS : 0, fine: lastFine };
+    renderOver();
+    $('bestHome').textContent = say('bestHome', { n: save.best });
     setScreen('over');
+  }
+  function renderOver() {
+    const o = lastOver;
+    const c = loc(CAUSES[o.cause] || CAUSES.car);
+    $('causeText').textContent = o.cause === 'caught' && o.fine > 0 ? say('fineText', { text: c.text, n: o.fine }) : c.text;
+    $('overScore').innerHTML = o.score + '<small>' + say('rowUnit', { n: o.score }) + '</small>';
+    $('overBest').innerHTML = save.best + '<small>' + say('rowUnit', { n: save.best }) + '</small>';
+    $('newBest').hidden = !o.newBest || o.score === 0;
+    $('earnedLine').innerHTML = '<span class="coin sm" aria-hidden="true"></span>' + (o.runCoins > 0
+      ? say('earned', { n: o.runCoins, bonus: o.bonus })
+      : say('earnHint', { every: COIN_EVERY }));
+    $('tipText').textContent = c.tip;
   }
   function setScreen(name) {
     $('screenLogin').hidden = name !== 'login';
@@ -3453,11 +3816,12 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     $('tabNew').setAttribute('aria-selected', String(on));
     $('pin2Field').hidden = !on;
     $('pinInput').autocomplete = on ? 'new-password' : 'current-password';
-    $('loginBtn').textContent = on ? '새로 만들기' : '들어가기';
-    $('loginTip').textContent = on
-      ? '진짜 이름 말고 게임에서 쓸 별명을 지어 주세요. 비밀번호는 부모님이나 선생님께 알려 두세요.'
-      : '비밀번호를 잊어버리면 선생님께 말해 주세요.';
+    updateLoginText();
     $('loginMsg').textContent = '';
+  }
+  function updateLoginText() {
+    if (!loginBusy) $('loginBtn').textContent = say(signUpMode ? 'signUp' : 'signIn');
+    $('loginTip').textContent = say(signUpMode ? 'tipNew' : 'tipIn');
   }
   function showLogin(msg) {
     state = 'login';
@@ -3469,7 +3833,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
   function setLoginBusy(on, text) {
     loginBusy = on;
     $('loginBtn').disabled = on;
-    $('loginBtn').textContent = on ? (text || '확인하는 중…') : (signUpMode ? '새로 만들기' : '들어가기');
+    $('loginBtn').textContent = on ? (text || say('checking')) : say(signUpMode ? 'signUp' : 'signIn');
   }
   async function submitLogin(e) {
     e.preventDefault();
@@ -3477,9 +3841,9 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     const nick = $('nickInput').value.trim();
     const pin = $('pinInput').value.trim();
     const msg = $('loginMsg');
-    if (!NICK_RE.test(nick)) { msg.textContent = '닉네임은 한글, 영어, 숫자로 2~10글자예요.'; $('nickInput').focus(); return; }
-    if (!/^\d{4}$/.test(pin)) { msg.textContent = '비밀번호는 숫자 4개예요.'; $('pinInput').focus(); return; }
-    if (signUpMode && $('pin2Input').value.trim() !== pin) { msg.textContent = '두 비밀번호가 달라요. 다시 적어 주세요.'; $('pin2Input').focus(); return; }
+    if (!NICK_RE.test(nick)) { msg.textContent = say('nickRule'); $('nickInput').focus(); return; }
+    if (!/^\d{4}$/.test(pin)) { msg.textContent = say('pinRule'); $('pinInput').focus(); return; }
+    if (signUpMode && $('pin2Input').value.trim() !== pin) { msg.textContent = say('pinMismatch'); $('pin2Input').focus(); return; }
     msg.textContent = '';
     setLoginBusy(true);
     try {
@@ -3501,7 +3865,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     } catch (err) {
       await cloud.signOut();
       localKey = SAVE_KEY;
-      showLogin('기록을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 들어와 주세요.');
+      showLogin(say('loadFail'));
       return;
     }
     if (doc && doc.nickname) cloud.nickname = doc.nickname;
@@ -3527,11 +3891,11 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     updateMute();
     lastGiftLabel = '';
     updateGift();
-    $('bestHome').textContent = '최고 기록 ' + save.best + '칸';
+    $('bestHome').textContent = say('bestHome', { n: save.best });
     buildPlayerMesh();
     buildPetMesh();
     resize();
-    $('whoName').textContent = cloud.nickname || '친구';
+    $('whoName').textContent = cloud.nickname || say('friend');
     $('whoLine').hidden = !cloud.uid;
     updateTier();
   }
@@ -3557,8 +3921,9 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     for (const id of ['pinInput', 'pin2Input']) {
       $(id).addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
     }
+    updateLoginText();
     cloud.onStatus = (st) => {
-      $('syncState').textContent = st === 'saved' ? '기록 저장됨' : st === 'pending' ? '저장하는 중…' : st === 'error' ? '저장 못 함, 다시 시도 중' : '';
+      $('syncState').textContent = st === 'saved' ? say('synced') : st === 'pending' ? say('syncing') : st === 'error' ? say('syncError') : '';
       $('syncState').classList.toggle('bad', st === 'error');
     };
     // Send the last changes before the tab closes or goes to the background.
@@ -3609,20 +3974,20 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     setTimeout(() => minus.remove(), 1000);
   }
   function updateFriendTag() {
-    const f = FRIEND[save.selected];
+    const f = FRIEND[save.selected], tf = loc(f);
     $('friendTagImg').src = thumbs[f.id] || '';
-    $('friendTagName').textContent = f.name;
-    $('friendTagPower').textContent = f.power + ' · ' + f.desc;
+    $('friendTagName').textContent = tf.name;
+    $('friendTagPower').textContent = tf.power + ' · ' + tf.desc;
     const n = ALL_FRIENDS.filter((id) => save.owned.includes(id)).length;
     $('friendsCount').textContent = n + '/' + ALL_FRIENDS.length;
     $('petsCount').textContent = save.pets.length + '/' + PETS.length;
   }
   function updatePowerChip() {
-    const f = FRIEND[save.selected];
+    const f = FRIEND[save.selected], power = loc(f).power;
     const chip = $('powerChip');
     const left = shieldUser() ? player.shield : f.id === 'phoenix' ? player.revives : null;
     const used = left !== null && left <= 0;
-    chip.textContent = left !== null ? f.power + (used ? ' · 다 썼어요' : ' · ' + left + '번 남았어요') : f.power;
+    chip.textContent = left === null ? power : used ? say('chipUsed', { power }) : say('chipLeft', { power, n: left });
     chip.classList.toggle('used', used);
     chip.classList.toggle('legend', !!f.legend);
     chip.classList.toggle('myth', !!f.myth);
@@ -3643,15 +4008,16 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     $('petBtnImg').src = thumbs['pet:' + save.pet] || '';
     $('petCd').textContent = label;
     btn.classList.toggle('ready', petCD <= 0);
-    btn.setAttribute('aria-label', PET[save.pet].name + ' 능력 ' + PET[save.pet].power + (petCD > 0 ? ', ' + label + '초 뒤에 쓸 수 있어요' : ', 지금 쓸 수 있어요'));
+    const tp = loc(PET[save.pet]);
+    btn.setAttribute('aria-label', say('petAria', { name: tp.name, power: tp.power, cd: petCD > 0 ? label : '' }));
   }
-  function updateStageChip() { $('stageChip').textContent = (curStage + 1) + '단계'; }
+  function updateStageChip() { $('stageChip').textContent = say('stage', { n: curStage + 1 }); }
   let stageTimer = 0;
   function showStage(s) {
     const el = $('stageBanner');
-    $('stageTitle').textContent = (s + 1) + '단계!';
-    const news = s === 1 ? '오토바이와 더 빠른 차가 나와요!' : s === 2 ? '빙판이 많아지고 차가 더 빨라요!' : '차가 더 빨라졌어요';
-    $('stageSub').textContent = THEMES[s % THEMES.length].name + ' · ' + news;
+    $('stageTitle').textContent = say('stageBang', { n: s + 1 });
+    const news = say(s === 1 ? 'stageNews1' : s === 2 ? 'stageNews2' : 'stageNewsN');
+    $('stageSub').textContent = loc(THEMES[s % THEMES.length]).name + ' · ' + news;
     el.hidden = false;
     el.classList.remove('show');
     void el.offsetWidth;
@@ -3663,17 +4029,17 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
   }
 
   const fmtShort = (ms) => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const fmtLong = (ms) => { const s = Math.ceil(ms / 1000); const m = Math.floor(s / 60), r = s % 60; return (m ? m + '분 ' : '') + r + '초'; };
+  const fmtLong = (ms) => { const s = Math.ceil(ms / 1000); return say('timeLong', { m: Math.floor(s / 60), s: s % 60 }); };
   const giftLeft = () => Math.max(0, save.nextGiftAt - Date.now());
   let lastGiftLabel = '';
   function updateGift() {
     const left = giftLeft();
-    const label = left > 0 ? fmtShort(left) : '열기!';
+    const label = left > 0 ? fmtShort(left) : say('giftOpen');
     if (label === lastGiftLabel) return;
     lastGiftLabel = label;
     $('giftLabel').textContent = label;
     $('giftBtn').classList.toggle('ready', left <= 0);
-    $('giftBtn').setAttribute('aria-label', left > 0 ? '선물 상자까지 ' + fmtLong(left) + ' 남았어요' : '선물 상자 열기');
+    $('giftBtn').setAttribute('aria-label', left > 0 ? say('giftAriaWait', { time: fmtLong(left) }) : say('giftAriaOpen'));
   }
 
   let toastTimer = 0;
@@ -3687,8 +4053,9 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
 
   function renderFriends() {
     const owned = (id) => save.owned.includes(id);
-    $('ownedCount').textContent = ALL_FRIENDS.filter(owned).length;
+    $('friendsSub').innerHTML = say('friendsSub', { n: ALL_FRIENDS.filter(owned).length, total: ALL_FRIENDS.length });
     const card = (f, wide) => {
+      const tf = loc(f);
       const has = owned(f.id);
       const sel = save.selected === f.id;
       const b = document.createElement('button');
@@ -3699,11 +4066,11 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       const img = document.createElement('img');
       img.src = thumbs[f.id] || '';
       img.alt = '';
-      const st = el('state', sel ? '함께하는 중' : has ? (wide ? '처음 친구 · 고르기' : '누르면 골라요') : '아직 못 만났어요');
-      const bits = [el('name', f.name), el('power', f.power), el('desc', f.desc)];
+      const st = el('state', say(sel ? 'cardWith' : has ? (wide ? 'cardStarter' : 'cardPick') : 'cardLocked'));
+      const bits = [el('name', tf.name), el('power', tf.power), el('desc', tf.desc)];
       if (wide) { const info = el('info', ''); info.append(...bits); b.append(img, info, st); }
       else b.append(img, ...bits, st);
-      b.setAttribute('aria-label', f.name + ', 특기 ' + f.power + ': ' + f.desc + ', ' + st.textContent);
+      b.setAttribute('aria-label', say('friendAria', { name: tf.name, power: tf.power, desc: tf.desc, state: st.textContent }));
       if (!has) b.setAttribute('aria-disabled', 'true');
       return b;
     };
@@ -3712,41 +4079,44 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     $('friendGrid').replaceChildren(...COLLECTIBLE.map((id) => card(FRIEND[id], false)));
     const locked = lockedIds();
     const btn = $('gachaBtn');
+    btn.innerHTML = say('drawBtn', { cost: GACHA_COST });
     if (!locked.length) {
       btn.disabled = true;
-      $('gachaNote').textContent = '친구 ' + COLLECTIBLE.length + '명을 모두 모았어요! 정말 멋져요.';
+      $('gachaNote').textContent = say('gachaAll', { n: COLLECTIBLE.length });
     } else if (save.coins < GACHA_COST) {
       btn.disabled = true;
-      $('gachaNote').textContent = '코인이 ' + (GACHA_COST - save.coins) + '개 더 있으면 뽑을 수 있어요. 길에 떨어진 코인을 줍거나 ' + COIN_EVERY + '칸을 건너면 코인이 생겨요.';
+      $('gachaNote').textContent = say('gachaNeed', { n: GACHA_COST - save.coins, every: COIN_EVERY });
     } else {
       btn.disabled = false;
-      $('gachaNote').textContent = '코인 100개로 아직 못 만난 친구 한 명을 만나요.';
+      $('gachaNote').textContent = say('gachaReady', { cost: GACHA_COST });
     }
     $('legendGrid').replaceChildren(...LEGENDS.map((id) => card(FRIEND[id], false)));
     const lockedL = lockedLegends();
     const lbtn = $('legendBtn');
+    lbtn.innerHTML = say('drawBtn', { cost: LEGEND_COST });
     if (!lockedL.length) {
       lbtn.disabled = true;
-      $('legendNote').textContent = '전설 친구 ' + LEGENDS.length + '명을 모두 모았어요! 최고예요.';
+      $('legendNote').textContent = say('legendAll', { n: LEGENDS.length });
     } else if (save.coins < LEGEND_COST) {
       lbtn.disabled = true;
-      $('legendNote').textContent = '코인이 ' + (LEGEND_COST - save.coins) + '개 더 있으면 뽑을 수 있어요. 길에 떨어진 코인을 주우면 금방 모여요.';
+      $('legendNote').textContent = say('legendNeed', { n: LEGEND_COST - save.coins });
     } else {
       lbtn.disabled = false;
-      $('legendNote').textContent = '코인 500개로 아직 못 만난 전설 친구 한 명을 만나요.';
+      $('legendNote').textContent = say('legendReady', { cost: LEGEND_COST });
     }
     $('mythGrid').replaceChildren(...MYTHS.map((id) => card(FRIEND[id], false)));
     const lockedM = lockedMyths();
     const mbtn = $('mythBtn');
+    mbtn.innerHTML = say('drawBtn', { cost: MYTH_COST });
     if (!lockedM.length) {
       mbtn.disabled = true;
-      $('mythNote').textContent = '신화 친구 ' + MYTHS.length + '명을 모두 모았어요! 전설이 되었어요.';
+      $('mythNote').textContent = say('mythAll', { n: MYTHS.length });
     } else if (save.coins < MYTH_COST) {
       mbtn.disabled = true;
-      $('mythNote').textContent = '코인이 ' + (MYTH_COST - save.coins) + '개 더 있으면 뽑을 수 있어요.';
+      $('mythNote').textContent = say('mythNeed', { n: MYTH_COST - save.coins });
     } else {
       mbtn.disabled = false;
-      $('mythNote').textContent = '코인 1000개로 아직 못 만난 신화 친구 한 명을 만나요.';
+      $('mythNote').textContent = say('mythReady', { cost: MYTH_COST });
     }
   }
   function selectFriend(id) {
@@ -3768,9 +4138,10 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
 
   /* pets: collected from mystery boxes, one walks with you */
   function renderPets() {
-    $('petOwned').textContent = save.pets.length;
+    $('petsSub').innerHTML = say('petsSub', { n: save.pets.length, total: PETS.length, pct: Math.round(BOX_CHANCE * 100) });
     const el = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
     $('petGrid').replaceChildren(...PETS.map((p) => {
+      const tp = loc(p);
       const has = save.pets.includes(p.id);
       const sel = save.pet === p.id;
       const b = document.createElement('button');
@@ -3780,9 +4151,9 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       const img = document.createElement('img');
       img.src = thumbs['pet:' + p.id] || '';
       img.alt = '';
-      const st = el('state', sel ? '함께하는 중 · 누르면 내려놓기' : has ? '누르면 데려가요' : '아직 못 만났어요');
-      b.append(img, el('name', p.name), el('power', p.power), el('desc', p.desc), st);
-      b.setAttribute('aria-label', p.name + ', 능력 ' + p.power + ': ' + p.desc + ', ' + st.textContent);
+      const st = el('state', say(sel ? 'petCardWith' : has ? 'petCardPick' : 'cardLocked'));
+      b.append(img, el('name', tp.name), el('power', tp.power), el('desc', tp.desc), st);
+      b.setAttribute('aria-label', say('petAriaCard', { name: tp.name, power: tp.power, desc: tp.desc, state: st.textContent }));
       if (!has) b.setAttribute('aria-disabled', 'true');
       return b;
     }));
@@ -3806,9 +4177,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     $('rankTabTier').classList.toggle('on', tier);
     $('rankTabBest').setAttribute('aria-selected', String(!tier));
     $('rankTabTier').setAttribute('aria-selected', String(tier));
-    $('rankSub').innerHTML = tier
-      ? '랭킹전 포인트가 많은 친구들이에요. 위에서부터 <b>50</b>등까지 보여요.'
-      : '가장 멀리 건넌 친구들이에요. 위에서부터 <b>50</b>등까지 보여요.';
+    $('rankSub').innerHTML = say(tier ? 'rankSubTier' : 'rankSubBest', { n: RANK_SIZE });
   }
   function openRanks() {
     setRankTab('best');
@@ -3820,15 +4189,15 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     const field = rankField, mineNow = field === 'rp' ? save.rp : save.best;
     list.textContent = '';
     me.hidden = true;
-    if (!cloud.configured || !cloud.uid) { msg.textContent = '로그인해야 랭킹을 볼 수 있어요.'; return; }
-    msg.textContent = '랭킹을 불러오는 중…';
+    if (!cloud.configured || !cloud.uid) { msg.textContent = say('rankLogin'); return; }
+    msg.textContent = say('rankLoading');
     const ticket = ++rankLoad;
     cloud.flush();   // send a fresh best score first, if there is one waiting
     let rows;
     try {
       rows = await cloud.loadRanks(RANK_SIZE, field);
     } catch (e) {
-      if (ticket === rankLoad) msg.textContent = '랭킹을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';
+      if (ticket === rankLoad) msg.textContent = say('rankFail');
       return;
     }
     if (ticket !== rankLoad || $('rankModal').hidden) return;
@@ -3842,7 +4211,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       rows = rows.slice(0, RANK_SIZE);
     }
     rows = rows.filter((r) => val(r) > 0);
-    msg.textContent = rows.length ? '' : field === 'rp' ? '아직 랭킹전 기록이 없어요. 랭킹전에서 첫 포인트를 얻어 보세요!' : '아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!';
+    msg.textContent = rows.length ? '' : say(field === 'rp' ? 'rankEmptyTier' : 'rankEmptyBest');
     let place = 0, myPlace = 0;
     rows.forEach((r, i) => {
       if (i === 0 || val(r) < val(rows[i - 1])) place = i + 1;   // same score, same place
@@ -3859,29 +4228,31 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       const name = document.createElement('span');
       name.className = 'rank-name';
       name.textContent = r.nickname;
-      if (isMe) { const tag = document.createElement('small'); tag.textContent = '(나)'; name.appendChild(tag); }
+      if (isMe) { const tag = document.createElement('small'); tag.textContent = say('me'); name.appendChild(tag); }
       const sc = document.createElement('span');
       sc.className = 'rank-score';
-      sc.innerHTML = val(r) + '<small>' + (field === 'rp' ? '점' : '칸') + '</small>';
+      sc.innerHTML = val(r) + '<small>' + (field === 'rp' ? say('ptUnit') : say('rowUnit', { n: val(r) })) + '</small>';
       li.append(no, img, name, tierBadge(r.rp), sc);
       list.appendChild(li);
     });
     me.hidden = false;
     if (field === 'rp') {
-      me.textContent = save.rp <= 0 ? '랭킹전에서 포인트를 얻으면 이름이 올라가요.'
-        : (myPlace ? '나는 ' + myPlace + '등이에요! ' : '') + '내 티어는 ' + tierInfo(save.rp).name + ', 포인트 ' + save.rp + '점';
+      me.textContent = save.rp <= 0 ? say('rankMeTierNone')
+        : say('rankMeTier', { place: myPlace, tier: tierInfo(save.rp).name, rp: save.rp });
     } else {
-      me.textContent = save.best <= 0 ? '한 칸이라도 건너면 랭킹에 이름이 올라가요.'
-        : myPlace ? '나는 ' + myPlace + '등이에요! 최고 기록 ' + save.best + '칸'
-        : '내 최고 기록은 ' + save.best + '칸이에요. ' + RANK_SIZE + '등 안에 들면 이름이 나와요.';
+      me.textContent = save.best <= 0 ? say('rankMeBestNone')
+        : myPlace ? say('rankMeBestPlace', { place: myPlace, best: save.best })
+        : say('rankMeBestOut', { best: save.best, size: RANK_SIZE });
     }
   }
   /* ================= tiers and ranked match ================= */
   // Tiers climb only: each match place gives points, and every TIER_STEP points is one step up.
   const TIERS = [
-    { name: '브론즈', color: '#d9a072' }, { name: '실버', color: '#cdd6e2' }, { name: '골드', color: '#ffc93c' },
-    { name: '플래티넘', color: '#7fded0' }, { name: '에메랄드', color: '#5fd38a' }, { name: '다이아몬드', color: '#8cc8ff' },
-    { name: '마스터', color: '#c9a4ff' }, { name: '그랜드마스터', color: '#ff8f8f' }, { name: '챌린저', color: '#ffe066' },
+    { name: '브론즈', en: { name: 'Bronze' }, color: '#d9a072' }, { name: '실버', en: { name: 'Silver' }, color: '#cdd6e2' },
+    { name: '골드', en: { name: 'Gold' }, color: '#ffc93c' }, { name: '플래티넘', en: { name: 'Platinum' }, color: '#7fded0' },
+    { name: '에메랄드', en: { name: 'Emerald' }, color: '#5fd38a' }, { name: '다이아몬드', en: { name: 'Diamond' }, color: '#8cc8ff' },
+    { name: '마스터', en: { name: 'Master' }, color: '#c9a4ff' }, { name: '그랜드마스터', en: { name: 'Grandmaster' }, color: '#ff8f8f' },
+    { name: '챌린저', en: { name: 'Challenger' }, color: '#ffe066' },
   ];
   const TIER_STEP = 100;
   const PLACE_POINTS = [50, 40, 30, 20, 10];
@@ -3892,8 +4263,8 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
   function tierInfo(rp) {
     const top = TIERS.length * 5 - 1;
     const idx = Math.min(Math.floor(Math.max(0, rp || 0) / TIER_STEP), top);
-    const t = TIERS[Math.floor(idx / 5)];
-    return { idx, name: t.name + ' ' + (5 - (idx % 5)), color: t.color, toNext: idx === top ? 0 : (idx + 1) * TIER_STEP - rp };
+    const tier = TIERS[Math.floor(idx / 5)];
+    return { idx, name: loc(tier).name + ' ' + (5 - (idx % 5)), color: tier.color, toNext: idx === top ? 0 : (idx + 1) * TIER_STEP - rp };
   }
   function tierBadge(rp) {
     const t = tierInfo(rp);
@@ -3904,11 +4275,11 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     return b;
   }
   function updateTier() {
-    const t = tierInfo(save.rp);
+    const ti = tierInfo(save.rp);
     $('tierLine').hidden = !cloud.uid;
-    $('tierBadge').textContent = t.name;
-    $('tierBadge').style.setProperty('--tier', t.color);
-    $('tierNext').textContent = t.toNext ? '포인트 ' + save.rp + '점 · 다음 티어까지 ' + t.toNext + '점' : '포인트 ' + save.rp + '점 · 가장 높은 티어예요!';
+    $('tierBadge').textContent = ti.name;
+    $('tierBadge').style.setProperty('--tier', ti.color);
+    $('tierNext').textContent = ti.toNext ? say('tierNext', { rp: save.rp, next: ti.toNext }) : say('tierTop', { rp: save.rp });
   }
 
   let match = null;
@@ -3937,18 +4308,20 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       box.appendChild(b);
     }
   }
+  // Each match screen keeps its drawing function, so a language switch can draw it again.
+  function showMatchView(m, draw) { m.view = draw; draw(); }
 
   async function openMatch() {
     if (state !== 'home' && state !== 'over') return;
     sfx.unlock();
-    if (!cloud.configured || !cloud.uid) { toast('로그인해야 랭킹전을 할 수 있어요'); return; }
+    if (!cloud.configured || !cloud.uid) { toast(say('matchNeedLogin')); return; }
     if (match) return;
-    match = { id: null, ref: null, phase: 'joining', players: new Map(), doc: null, timers: [], unsubs: [], lastWrite: 0, writeTimer: 0, busy: false };
+    match = { id: null, ref: null, phase: 'joining', players: new Map(), doc: null, timers: [], unsubs: [], lastWrite: 0, writeTimer: 0, busy: false, view: null };
     state = 'lobby';
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     $('matchList').textContent = '';
     $('matchGain').hidden = true;
-    setMatchView('랭킹전', '같이 달릴 친구를 찾고 있어요…', [{ label: '나가기', paper: true, onClick: leaveMatch }]);
+    showMatchView(match, () => setMatchView(say('ranked'), say('matchFinding'), [{ label: say('leave'), paper: true, onClick: leaveMatch }]));
     setScreen('match');
     const m = match;
     try {
@@ -3959,7 +4332,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     } catch (e) {
       if (match !== m) return;
       endMatch();
-      toast('랭킹전에 들어가지 못했어요. 인터넷 연결을 확인해 주세요.');
+      toast(say('matchJoinFail'));
     }
   }
   // Join a room that is still gathering players, or open a new one.
@@ -3998,10 +4371,10 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       m.doc = d.data();
       if (m.phase === 'lobby' && m.doc.status === 'playing') {
         if ((m.doc.roster || []).includes(cloud.uid)) beginCountdown(m);
-        else { endMatch(); toast('출발에 늦었어요. 랭킹전을 다시 눌러 주세요.'); }
+        else { endMatch(); toast(say('matchLate')); }
       }
       matchTick();
-    }, () => { if (match === m && m.phase === 'lobby') { endMatch(); toast('랭킹전 연결이 끊겼어요'); } }));
+    }, () => { if (match === m && m.phase === 'lobby') { endMatch(); toast(say('matchLost')); } }));
     m.unsubs.push(m.ref.collection('players').onSnapshot((qs) => {
       if (match !== m) return;
       m.players = new Map(qs.docs.map((d) => [d.id, Object.assign({ uid: d.id }, d.data({ serverTimestamps: 'estimate' }))]));
@@ -4042,13 +4415,13 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     const fresh = playersOf(m).filter((p) => isFresh(m, p));
     renderLobby(m, fresh);
     const left = m.doc.openUntil - Date.now();
-    const count = fresh.length + '/' + MATCH_MAX + '명';
-    if (left > 0) { $('matchNote').textContent = Math.ceil(left / 1000) + '초 뒤에 출발해요 · ' + count; return; }
+    const count = say('matchCount', { n: fresh.length, max: MATCH_MAX });
+    if (left > 0) { $('matchNote').textContent = say('matchStartsIn', { s: Math.ceil(left / 1000), count }); return; }
     if (m.busy) return;
     m.busy = true;
     const db = cloud.db();
     if (fresh.length >= 2) {
-      $('matchNote').textContent = '곧 출발해요! · ' + count;
+      $('matchNote').textContent = say('matchSoon', { count });
       const roster = fresh.map((p) => p.uid).slice(0, MATCH_MAX);
       db.runTransaction(async (tx) => {
         const cur = await tx.get(m.ref);
@@ -4057,7 +4430,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       }).catch(() => {}).then(() => { setTimeout(() => { m.busy = false; }, 1500); });
     } else {
       // Nobody else yet: keep the room open a little longer.
-      $('matchNote').textContent = '다른 친구를 기다리고 있어요 · ' + count;
+      $('matchNote').textContent = say('matchWaiting', { count });
       m.ref.update({ openUntil: Date.now() + LOBBY_MS }).catch(() => {}).then(() => { setTimeout(() => { m.busy = false; }, 1500); });
     }
   }
@@ -4072,8 +4445,8 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     img.src = (FRIEND[p.selected] && thumbs[p.selected]) || thumbs.chick || '';
     const name = document.createElement('span');
     name.className = 'rank-name';
-    name.textContent = p.nickname || '친구';
-    if (p.uid === cloud.uid) { const tag = document.createElement('small'); tag.textContent = '(나)'; name.appendChild(tag); }
+    name.textContent = p.nickname || say('friend');
+    if (p.uid === cloud.uid) { const tag = document.createElement('small'); tag.textContent = say('me'); name.appendChild(tag); }
     li.append(no, img, name, tierBadge(p.rp));
     if (extra) li.appendChild(extra);
     return li;
@@ -4085,7 +4458,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
   }
   // Order: farther first; on a tie, whoever got there first.
   function standings(m) {
-    return (m.doc.roster || []).map((uid) => m.players.get(uid) || { uid, nickname: '친구', score: 0, scoreAt: 0 })
+    return (m.doc.roster || []).map((uid) => m.players.get(uid) || { uid, nickname: '', score: 0, scoreAt: 0 })
       .sort((a, b) => (b.score || 0) - (a.score || 0) || (a.scoreAt || 0) - (b.scoreAt || 0));
   }
   function renderMini(m) {
@@ -4094,8 +4467,8 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     standings(m).forEach((p, i) => {
       const li = document.createElement('li');
       li.className = (p.uid === cloud.uid ? 'me' : '') + (p.done ? ' out' : '');
-      const a = document.createElement('span'); a.textContent = (i + 1) + '. ' + (p.nickname || '친구');
-      const b = document.createElement('span'); b.textContent = (p.uid === cloud.uid ? score : p.score || 0) + '칸';
+      const a = document.createElement('span'); a.textContent = (i + 1) + '. ' + (p.nickname || say('friend'));
+      const b = document.createElement('span'); b.textContent = say('rows', { n: p.uid === cloud.uid ? score : p.score || 0 });
       li.append(a, b);
       list.appendChild(li);
     });
@@ -4106,12 +4479,12 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     standings(m).forEach((p, i) => {
       const extra = document.createElement('span');
       extra.className = 'rank-score';
-      extra.innerHTML = (p.score || 0) + '<small>칸</small>';
+      extra.innerHTML = (p.score || 0) + '<small>' + say('rowUnit', { n: p.score || 0 }) + '</small>';
       const li = rowFor(p, i + 1, extra);
       if (!final) {
         const st = document.createElement('span');
         st.className = 'rank-state';
-        st.textContent = p.done ? '끝' : isFresh(m, p) ? '달리는 중' : '나감';
+        st.textContent = say(p.done ? 'stDone' : isFresh(m, p) ? 'stRunning' : 'stGone');
         li.insertBefore(st, extra);
       }
       if (!p.done && !isFresh(m, p)) li.classList.add('gone');
@@ -4126,7 +4499,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     resetWorld();
     player.targetRotY = 0;
     $('score').textContent = '0';
-    $('bestLine').textContent = '최고 ' + save.best;
+    $('bestLine').textContent = say('bestShort', { n: save.best });
     $('matchMini').hidden = false;
     $('matchClock').textContent = '2:00';
     setScreen('play');
@@ -4141,7 +4514,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       n--;
       if (n > 0) { show(n); sfx.pop(); return; }
       clearInterval(iv);
-      show('출발!');
+      show(say('go'));
       sfx.fanfare();
       setTimeout(() => { el.hidden = true; }, 700);
       m.phase = 'play';
@@ -4168,21 +4541,23 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     if (score > save.best) save.best = score;
     persist();
     sfx.fanfare();
-    matchRunOver({ text: '시간이 다 됐어요!' });
+    matchRunOver('timeup');
   }
-  // My run is over (crash or time): report the final score, then wait for the others.
+  // My run is over (a crash, or 'timeup'): report the final score, then wait for the others.
   function matchRunOver(cause) {
     const m = match;
     if (!m || m.phase !== 'play') return;
     m.phase = 'wait';
     clearTimeout(m.writeTimer);
     m.writeTimer = 0;
-    writeMe(m, { score, scoreAt: m.myScoreAt || 0, done: true });
+    const final = score;
+    writeMe(m, { score: final, scoreAt: m.myScoreAt || 0, done: true });
     const mine = m.players.get(cloud.uid);
-    if (mine) { mine.score = score; mine.scoreAt = m.myScoreAt || 0; mine.done = true; }
+    if (mine) { mine.score = final; mine.scoreAt = m.myScoreAt || 0; mine.done = true; }
     $('matchMini').hidden = true;
     $('matchGain').hidden = true;
-    setMatchView(cause.text, score + '칸을 건넜어요. 다른 친구들이 끝날 때까지 기다려 주세요.', []);
+    showMatchView(m, () => setMatchView(cause === 'timeup' ? say('timeUp') : loc(CAUSES[cause] || CAUSES.car).text,
+      say('matchCrossed', { n: final }), []));
     setScreen('match');
     matchTick();
   }
@@ -4191,7 +4566,6 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     m.phase = 'done';
     stopWatching(m);
     const order = standings(m);
-    renderStandings(m, true);
     const i = order.findIndex((p) => p.uid === cloud.uid);
     const pts = i >= 0 ? PLACE_POINTS[i] || 0 : 0;
     const before = tierInfo(save.rp);
@@ -4202,16 +4576,19 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     }
     const after = tierInfo(save.rp);
     updateTier();
-    const gain = $('matchGain');
-    gain.hidden = false;
-    gain.textContent = '';
-    gain.append((i + 1) + '등! 포인트 +' + pts + ' ', tierBadge(save.rp));
-    if (after.idx > before.idx) { sfx.fanfare(); toast('티어가 올라갔어요! 지금 티어는 ' + after.name); }
+    if (after.idx > before.idx) { sfx.fanfare(); toast(say('tierUp', { tier: after.name })); }
     else if (i === 0) sfx.fanfare();
-    setMatchView('랭킹전 결과', after.toNext ? '다음 티어까지 ' + after.toNext + '점 남았어요.' : '가장 높은 티어예요!', [
-      { label: '한 번 더', big: true, onClick: () => { endMatch(true); openMatch(); } },
-      { label: '홈으로', paper: true, onClick: () => endMatch() },
-    ]);
+    showMatchView(m, () => {
+      renderStandings(m, true);
+      const gain = $('matchGain');
+      gain.hidden = false;
+      gain.textContent = '';
+      gain.append(say('matchGain', { place: i + 1, pts }), tierBadge(save.rp));
+      setMatchView(say('matchResult'), after.toNext ? say('matchToNext', { n: after.toNext }) : say('matchTopTier'), [
+        { label: say('oneMore'), big: true, onClick: () => { endMatch(true); openMatch(); } },
+        { label: say('toHome'), paper: true, onClick: () => endMatch() },
+      ]);
+    });
   }
   function stopWatching(m) {
     m.unsubs.forEach((u) => { try { u(); } catch (e) { /* already closed */ } });
@@ -4270,26 +4647,27 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     updateFriendTag();
     updatePetBtn();
     openModal('revealModal');
-    setReveal('랜덤 박스!', CAPSULE_SVG.replace('f-sky', 'f-legend').replace('<svg', '<svg class="shake"'), '두근두근…', []);
+    setReveal(say('mysteryBox'), CAPSULE_SVG.replace('f-sky', 'f-legend').replace('<svg', '<svg class="shake"'), say('suspense'), []);
     sfx.rattle();
     revealTimer = setTimeout(() => {
       if ($('revealModal').hidden) return;
       if (!prize) {
         sfx.coin();
-        setReveal('랜덤 박스!', '<div class="rays legend"></div><div class="coin huge pop"></div><div class="gain outline pop">+100</div>',
-          '펫을 모두 모아서 코인 <b>100개</b>가 들어 있었어요!', [{ label: '좋아요', onClick: () => closeModal('revealModal') }]);
+        setReveal(say('mysteryBox'), '<div class="rays legend"></div><div class="coin huge pop"></div><div class="gain outline pop">+100</div>',
+          say('boxCoins', { n: 100 }), [{ label: say('ok'), onClick: () => closeModal('revealModal') }]);
         return;
       }
       sfx.fanfare();
       sfx.sparkle();
       const equipped = save.pet === prize.id;
-      setReveal('랜덤 박스!', '<div class="rays legend"></div><img class="pop" alt="' + prize.name + '" src="' + (thumbs['pet:' + prize.id] || '') + '">',
-        '유니크 펫 <b>' + prize.name + '</b>' + josa(prize.name, '을', '를') + ' 얻었어요!' +
-          '<span class="power-line"><span class="power-name">' + prize.power + '</span>' + prize.desc + '</span>' +
-          '<span class="later">' + (equipped ? '지금부터 같이 다녀요. Shift 키나 펫 버튼으로 능력을 써요.' : '펫 메뉴에서 데려갈 펫을 바꿀 수 있어요.') + '</span>',
-        equipped ? [{ label: '좋아요', onClick: () => closeModal('revealModal') }] : [
-          { label: prize.name + josa(prize.name, '과', '와') + ' 같이 다니기', onClick: () => { equipPet(prize.id); closeModal('revealModal'); } },
-          { label: '닫기', paper: true, onClick: () => closeModal('revealModal') },
+      const tp = loc(prize);
+      setReveal(say('mysteryBox'), '<div class="rays legend"></div><img class="pop" alt="' + tp.name + '" src="' + (thumbs['pet:' + prize.id] || '') + '">',
+        say('gotPet', { name: tp.name }) +
+          '<span class="power-line"><span class="power-name">' + tp.power + '</span>' + tp.desc + '</span>' +
+          '<span class="later">' + say(equipped ? 'petWithYou' : 'petChangeLater') + '</span>',
+        equipped ? [{ label: say('ok'), onClick: () => closeModal('revealModal') }] : [
+          { label: say('takePet', { name: tp.name }), onClick: () => { equipPet(prize.id); closeModal('revealModal'); } },
+          { label: say('close'), paper: true, onClick: () => closeModal('revealModal') },
         ]);
     }, 1200);
   }
@@ -4317,12 +4695,12 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
   }
   function openGift() {
     sfx.unlock();
-    if (match) { toast('랭킹전이 끝나면 선물 상자를 열 수 있어요'); return; }
+    if (match) { toast(say('matchNoGift')); return; }
     const left = giftLeft();
-    if (left > 0) { toast('선물 상자는 ' + fmtLong(left) + ' 뒤에 열 수 있어요'); return; }
+    if (left > 0) { toast(say('giftWait', { time: fmtLong(left) })); return; }
     openModal('revealModal');
-    setReveal('선물 상자 도착!', GIFT_SVG, '5분마다 오는 선물이에요. 무엇이 들어 있을까요?', [
-      { label: '상자 열기', onClick: openGiftBox },
+    setReveal(say('giftTitle'), GIFT_SVG, say('giftIntro'), [
+      { label: say('openBox'), onClick: openGiftBox },
     ]);
   }
   function openGiftBox() {
@@ -4342,9 +4720,9 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     updateGift();
     updateCoins();
     updateFriendTag();
-    setReveal('선물 상자 도착!', GIFT_SVG.replace('class="bob"', 'class="shake"'), '두근두근…', []);
+    setReveal(say('giftTitle'), GIFT_SVG.replace('class="bob"', 'class="shake"'), say('suspense'), []);
     sfx.rattle();
-    revealTimer = setTimeout(() => showPrize('선물 상자 도착!', prize), 900);
+    revealTimer = setTimeout(() => showPrize(say('giftTitle'), prize), 900);
   }
   // tier 'legend' (500 coins) and 'myth' (1000 coins) have their own pools; the gift box never gives those.
   function drawFriend(tier) {
@@ -4362,9 +4740,9 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     sfx.unlock();
     $('friendsModal').hidden = true;
     openModal('revealModal');
-    const title = myth ? '신화 친구 뽑기' : legend ? '전설 친구 뽑기' : '새 친구 뽑기';
+    const title = say(myth ? 'mythGacha' : legend ? 'legendGacha' : 'gachaTitle');
     const capsule = myth ? CAPSULE_SVG.replace('f-sky', 'f-myth') : legend ? CAPSULE_SVG.replace('f-sky', 'f-legend') : CAPSULE_SVG;
-    setReveal(title, capsule.replace('<svg', '<svg class="shake"'), '두근두근…', []);
+    setReveal(title, capsule.replace('<svg', '<svg class="shake"'), say('suspense'), []);
     sfx.rattle();
     revealTimer = setTimeout(() => showPrize(title, { kind: 'friend', id }), myth ? 1700 : legend ? 1300 : 900);
   }
@@ -4372,26 +4750,26 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     if ($('revealModal').hidden) return;
     if (prize.kind === 'coins') {
       sfx.coin();
-      const actions = [{ label: '좋아요', onClick: () => closeModal('revealModal') }];
+      const actions = [{ label: say('ok'), onClick: () => closeModal('revealModal') }];
       if (save.coins >= GACHA_COST && lockedIds().length && state !== 'playing' && state !== 'dying') {
-        actions.push({ label: '친구 뽑으러 가기', paper: true, onClick: () => { $('revealModal').hidden = true; openFriends(); } });
+        actions.push({ label: say('goDraw'), paper: true, onClick: () => { $('revealModal').hidden = true; openFriends(); } });
       }
       setReveal(title,
         '<div class="rays"></div><div class="coin huge pop"></div><div class="gain outline pop">+' + prize.n + '</div>',
-        '코인 <b>' + prize.n + '개</b>를 받았어요! 지금 코인은 모두 ' + save.coins + '개예요.', actions);
+        say('gotCoins', { n: prize.n, total: save.coins }), actions);
     } else {
       sfx.fanfare();
       if (FRIEND[prize.id].legend || FRIEND[prize.id].myth) sfx.sparkle();
-      const f = FRIEND[prize.id];
+      const f = FRIEND[prize.id], tf = loc(f);
       const midRun = state === 'playing' || state === 'dying';
       setReveal(title,
-        '<div class="rays' + (f.legend ? ' legend' : f.myth ? ' myth' : '') + '"></div><img class="pop" alt="' + f.name + '" src="' + (thumbs[f.id] || '') + '">',
-        (f.myth ? '신화 친구 ' : f.legend ? '전설 친구 ' : '새 친구 ') + '<b>' + f.name + '</b>' + josa(f.name, '을', '를') + ' 만났어요!' +
-          '<span class="power-line"><span class="power-name">' + f.power + '</span>' + f.desc + '</span>' +
-          (midRun ? '<span class="later">이번 판이 끝나면 친구들에서 골라 보세요.</span>' : ''),
-        midRun ? [{ label: '좋아요', onClick: () => closeModal('revealModal') }] : [
-          { label: f.name + josa(f.name, '과', '와') + ' 같이 놀기', onClick: () => { selectFriend(f.id); closeModal('revealModal'); } },
-          { label: '닫기', paper: true, onClick: () => closeModal('revealModal') },
+        '<div class="rays' + (f.legend ? ' legend' : f.myth ? ' myth' : '') + '"></div><img class="pop" alt="' + tf.name + '" src="' + (thumbs[f.id] || '') + '">',
+        say('metFriend', { kind: f.myth ? 'myth' : f.legend ? 'legend' : 'new', name: tf.name }) +
+          '<span class="power-line"><span class="power-name">' + tf.power + '</span>' + tf.desc + '</span>' +
+          (midRun ? '<span class="later">' + say('pickAfterRun') + '</span>' : ''),
+        midRun ? [{ label: say('ok'), onClick: () => closeModal('revealModal') }] : [
+          { label: say('playWith', { name: tf.name }), onClick: () => { selectFriend(f.id); closeModal('revealModal'); } },
+          { label: say('close'), paper: true, onClick: () => closeModal('revealModal') },
         ]);
     }
   }
@@ -4424,7 +4802,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       const card = e.target.closest('.friend');
       if (!card) return;
       const id = card.dataset.pet;
-      if (!save.pets.includes(id)) { toast('길에서 가끔 나오는 랜덤 박스를 먹으면 만날 수 있어요'); return; }
+      if (!save.pets.includes(id)) { toast(say('petBoxHint')); return; }
       equipPet(save.pet === id ? null : id);
       renderPets();
       sfx.pop();
@@ -4435,6 +4813,12 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       updateMute();
       if (!save.muted) { sfx.unlock(); sfx.pop(); }
     });
+    $('langBtn').addEventListener('click', (e) => {
+      setLang(isEn() ? 'ko' : 'en');
+      sfx.unlock();
+      sfx.pop();
+      if (state === 'playing') e.currentTarget.blur();   // keep Space and Enter for the game
+    });
 
     $('friendsModal').addEventListener('click', (e) => {
       if (e.target === $('friendsModal') || e.target.closest('[data-close]')) { closeModal('friendsModal'); return; }
@@ -4443,7 +4827,7 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
       if (save.owned.includes(card.dataset.id)) { selectFriend(card.dataset.id); sfx.pop(); }
       else {
         const f = FRIEND[card.dataset.id];
-        toast(f.myth ? '신화 친구는 코인 1000개로 뽑을 수 있어요' : f.legend ? '전설 친구는 코인 500개로 뽑을 수 있어요' : '선물 상자나 친구 뽑기로 만날 수 있어요');
+        toast(say(f.myth ? 'lockedMyth' : f.legend ? 'lockedLegend' : 'lockedNormal'));
       }
     });
     $('revealModal').addEventListener('click', (e) => {
@@ -4504,17 +4888,45 @@ body.timestop #stage canvas { filter: grayscale(0.7) brightness(1.06); }
     updatePetBtn();
     updateMute();
     updateGift();
-    $('bestHome').textContent = '최고 기록 ' + save.best + '칸';
+    $('bestHome').textContent = say('bestHome', { n: save.best });
     setInterval(updateGift, 250);
   }
   function updateMute() {
     $('muteWaves').style.display = save.muted ? 'none' : '';
     $('muteCross').style.display = save.muted ? '' : 'none';
-    $('muteBtn').setAttribute('aria-label', save.muted ? '소리 켜기' : '소리 끄기');
+    $('muteBtn').setAttribute('aria-label', say(save.muted ? 'soundOn' : 'soundOff'));
+  }
+
+  // Switch between 한국어 and English, remember it on this device, and redraw what is on screen.
+  function setLang(next) {
+    lang = next === 'en' ? 'en' : 'ko';
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage unavailable: lasts for this visit */ }
+    refreshText();
+  }
+  function refreshText() {
+    applyStaticText();
+    updateLoginText();
+    updateFriendTag();
+    updatePowerChip();
+    lastPetLabel = '?';
+    updatePetBtn();
+    updateMute();
+    lastGiftLabel = '';
+    updateGift();
+    updateStageChip();
+    updateTier();
+    $('bestHome').textContent = say('bestHome', { n: save.best });
+    $('bestLine').textContent = say('bestShort', { n: save.best });
+    $('whoName').textContent = cloud.nickname || say('friend');
+    if (cloud.onStatus) cloud.onStatus(cloud.status);
+    if (state === 'over' && lastOver) renderOver();
+    if (match && match.view) match.view();
+    if (match) matchTick();
   }
 
   /* ================= boot ================= */
   function start(hotData) {
+    applyStaticText();
     save = readSave(hotData || {});
     try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ save })); } catch (e) { /* not in a viewer */ }
     initThree();

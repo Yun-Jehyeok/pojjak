@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 폴짝폴짝 길건너기: 아이들용 3D 길건너기 게임. 빌드 단계 없는 정적 사이트 + Firebase(로그인·클라우드 저장).
-사용자와는 한국어로 대화하고, 게임 안 문구도 아이들이 읽기 쉬운 존댓말 한국어로 쓴다.
+사용자와는 한국어로 대화한다. 게임 안 문구는 **한국어와 영어 두 벌**이다: 한국어는 아이들이 읽기 쉬운 존댓말, 영어는 아이들이 읽기 쉬운 짧고 쉬운 문장.
 
 ## 구조
 | 파일 | 내용 |
@@ -15,6 +15,7 @@
 외부 라이브러리는 CDN: three.js r128 (cdnjs), Firebase compat SDK 10.12.2 (gstatic). 번들러·npm 없음.
 
 ## index.html 지도 (`/* ===== 섹션 ===== */` 주석으로 구분)
+- **language: 한국어 / English** (스크립트 맨 앞, three.js 확인보다 위): `STR.ko`/`STR.en` 사전과 `say(key, values)`. 값이 들어가는 문구는 `(v) => ...` 함수로 쓴다(한국어 조사는 `josa`, 영어 복수형은 `plural`). `FRIENDS`·`PETS`·`CAUSES`·`THEMES`·`TIERS`는 항목마다 `en: {…}`이 있고 `loc(o).name`처럼 꺼낸다. HTML 고정 문구는 `data-t`(글자)·`data-t-html`·`data-t-label`(aria-label)·`data-t-title`·`data-t-ph`(placeholder) 속성으로 `applyStaticText()`가 채운다. 오른쪽 위 `#langBtn`이 `setLang` → `refreshText()`로 지금 화면을 다시 그린다(게임 끝 화면은 `lastOver`/`renderOver`, 랭킹전 화면은 `match.view`). 언어 선택은 save가 아니라 기기의 localStorage `pokjjak-lang`에 저장한다(로그인 전에도 바꿀 수 있고 규칙 변경이 필요 없다).
 - **settings** (~922): 상수(`HOP`, `STAGE_ROWS=200`, 뽑기 비용 100/500/1000, `PET_COOLDOWN=30` 등), `THEMES`, 친구 능력 헬퍼(`is(id)`, `hopDur`, `worldMul`, `floats` …), `FRIENDS`(24), `PETS`(5), `CAUSES`.
 - **save data** (~1049): `freshSave` / `normalizeSave` / `persist`. localStorage 키는 `pokjjak-crossing-v1:<uid>`.
 - **cloud** (~1085): 닉네임 → `u<utf8 hex>@pokjjak.game` 가짜 이메일, 비밀번호 `pokjjak-<PIN>`. 1.5초 디바운스로 Firestore에 저장, 실패 시 8초 재시도.
@@ -28,9 +29,10 @@
 - **game flow / sign-in / UI / boot** (~3246 이후): 화면 전환(`setScreen`), 로그인, 친구·펫 모달, 뽑기, 선물 상자, 입력 처리, `start()`.
 
 ## 수정 시 주의
+- 화면에 보이는 문구(토스트, aria-label 포함)를 코드에 직접 쓰지 않는다. `STR.ko`와 `STR.en`에 **같은 키로 둘 다** 넣고 `say()`로 꺼낸다. 친구·펫·사고 원인·테마·티어를 추가하면 `en` 필드도 같이 쓴다.
 - save에 필드를 추가하면 **세 곳을 같이** 고친다: `freshSave`/`normalizeSave`, `cloud`의 `clean()`, `firestore.rules`의 `validSave` `hasOnly` 목록. 규칙에 없으면 클라우드 저장이 전부 실패한다.
 - `EMAIL_DOMAIN`/닉네임→이메일 변환은 `index.html`과 `tools/reset-pin.js`가 같아야 한다.
-- 친구를 추가하면 `FRIENDS`, `CHAR_PARTS`, 필요 시 능력 헬퍼를 같이 수정. 친구 수가 40, 펫 수가 10을 넘으면 규칙의 `owned`/`pets` 크기 제한도 늘린다.
+- 친구를 추가하면 `FRIENDS`(영어 `en` 포함), `CHAR_PARTS`, 필요 시 능력 헬퍼를 같이 수정. 친구 수가 40, 펫 수가 10을 넘으면 규칙의 `owned`/`pets` 크기 제한도 늘린다.
 - 코인 계산은 클라이언트에서 한다(조작을 완전히 막을 수 없음, README에 명시).
 - `window.claude.hot` 관련 코드는 예전 Claude 아티팩트 환경용 잔재로 무해하다.
 
